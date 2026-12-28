@@ -1,0 +1,273 @@
+{
+  "grand_total_rows": 127094,
+  "datasets": [
+    {
+      "id": "pragmatic_sft_train",
+      "label": "语用 SFT 训练集 (Pragmatic SFT Train)",
+      "rows": 58089,
+      "chunks": 30
+    },
+    {
+      "id": "pragmatic_sft_val",
+      "label": "语用 SFT 验证集 (Pragmatic SFT Val)",
+      "rows": 8457,
+      "chunks": 5
+    },
+    {
+      "id": "dpo_simpo_pairs",
+      "label": "DPO / SimPO 偏好对 (Preference Pairs)",
+      "rows": 31435,
+      "chunks": 16
+    },
+    {
+      "id": "stage1_dialogue_sft",
+      "label": "Stage-1 经典文学对话 SFT",
+      "rows": 20841,
+      "chunks": 11
+    },
+    {
+      "id": "stage2_pa_dialogue_sft",
+      "label": "Stage-2 文学→PA 迁移对话 SFT",
+      "rows": 4392,
+      "chunks": 3
+    },
+    {
+      "id": "retrieval_triplets",
+      "label": "跨语种记忆检索三元组 (Retrieval Triplets)",
+      "rows": 3196,
+      "chunks": 2
+    },
+    {
+      "id": "multi_turn_a2a_trajectories",
+      "label": "多轮改稿与 A2A 谈判轨迹",
+      "rows": 684,
+      "chunks": 1
+    }
+  ],
+  "shards": [
+    {
+      "id": "secretarycraft_synthesis",
+      "count": 10080
+    },
+    {
+      "id": "universal_linguistic_arts",
+      "count": 9701
+    },
+    {
+      "id": "pragmatic_expansion",
+      "count": 9330
+    },
+    {
+      "id": "pragmatic_training",
+      "count": 9276
+    },
+    {
+      "id": "shard_5_open_hf_sweep",
+      "count": 8187
+    },
+    {
+      "id": "shard_2_influence_success",
+      "count": 7440
+    },
+    {
+      "id": "shard_4_client_crisis_negotiation",
+      "count": 7344
+    },
+    {
+      "id": "shard_3_eq_charisma",
+      "count": 7224
+    },
+    {
+      "id": "f6_implicit_edit_and_a2a",
+      "count": 7196
+    },
+    {
+      "id": "f3_guild_craft",
+      "count": 7056
+    },
+    {
+      "id": "f2_defensive_subtext",
+      "count": 6960
+    },
+    {
+      "id": "f4_medium_native",
+      "count": 6800
+    },
+    {
+      "id": "f1_strategic_silence",
+      "count": 6688
+    },
+    {
+      "id": "f5_ear_first_voice",
+      "count": 6480
+    },
+    {
+      "id": "shard_1_pd_classics",
+      "count": 6040
+    },
+    {
+      "id": "dialogue_expansion",
+      "count": 5715
+    },
+    {
+      "id": "dialogue_corpus",
+      "count": 5577
+    }
+  ],
+  "langs": [
+    {
+      "id": "en",
+      "count": 65192
+    },
+    {
+      "id": "zh",
+      "count": 58706
+    },
+    {
+      "id": "unknown",
+      "count": 3196
+    }
+  ],
+  "channels": [
+    {
+      "id": "to_owner",
+      "count": 65121
+    },
+    {
+      "id": "to_external",
+      "count": 36864
+    },
+    {
+      "id": "dialogue",
+      "count": 21913
+    },
+    {
+      "id": "retrieval",
+      "count": 3196
+    }
+  ],
+  "modes": [
+    {
+      "id": "state_verbalize",
+      "count": 40973
+    },
+    {
+      "id": "literary_novel",
+      "count": 12353
+    },
+    {
+      "id": "external_draft",
+      "count": 10292
+    },
+    {
+      "id": "detail_expand",
+      "count": 9812
+    },
+    {
+      "id": "operator_render",
+      "count": 7082
+    },
+    {
+      "id": "external_operator",
+      "count": 6600
+    },
+    {
+      "id": "external_Draft",
+      "count": 4000
+    },
+    {
+      "id": "ear_first_duplex",
+      "count": 3680
+    },
+    {
+      "id": "social_dramatic_dialogue",
+      "count": 2947
+    },
+    {
+      "id": "unscripted_spoken_chat",
+      "count": 2452
+    },
+    {
+      "id": "theater_play",
+      "count": 2420
+    },
+    {
+      "id": "rhetorical_framing",
+      "count": 2139
+    },
+    {
+      "id": "direct_report",
+      "count": 1920
+    },
+    {
+      "id": "external_diplomatic",
+      "count": 1901
+    },
+    {
+      "id": "linguistic_arts_pa",
+      "count": 1700
+    },
+    {
+      "id": "en->en",
+      "count": 1424
+    },
+    {
+      "id": "focus_pivot",
+      "count": 1240
+    },
+    {
+      "id": "zh->zh",
+      "count": 1084
+    },
+    {
+      "id": "empathy_or_ack",
+      "count": 1032
+    },
+    {
+      "id": "crisis_legal_override",
+      "count": 844
+    },
+    {
+      "id": "empathy_chat",
+      "count": 800
+    },
+    {
+      "id": "fast_ack",
+      "count": 756
+    },
+    {
+      "id": "focus_shift",
+      "count": 702
+    },
+    {
+      "id": "external_voice_note",
+      "count": 560
+    },
+    {
+      "id": "empathy_or_chat",
+      "count": 500
+    }
+  ],
+  "licenses": [
+    {
+      "id": "Apache-2.0",
+      "count": 94006
+    },
+    {
+      "id": "Public Domain",
+      "count": 12248
+    },
+    {
+      "id": "CC-BY-4.0",
+      "count": 11775
+    },
+    {
+      "id": "MIT",
+      "count": 7294
+    },
+    {
+      "id": "CC0-1.0",
+      "count": 1771
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.0.0",
+  "description": "PAmaster Dual-Channel Pragmatic Tactic & Fact-Invariant Rhetorical Operator Bank",
+  "internal_tactics": [
+    {
+      "tactic_id": "TAC-BLUF-DIRECT",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["general_execution", "status_query", "booking_or_dispatch", "lookup"],
+        "execution_status": ["completed", "verified_fact"],
+        "decision_urgency": ["fyi_completed", "no_action_needed"]
+      },
+      "name_zh": "结论先行极简直报 (BLUF)",
+      "name_en": "Bottom-Line-Up-Front Direct Report (BLUF)",
+      "cue_zh": "结论先行直报（首句直接给最终落盘结果与关键锚点，隐去常规查询流水账，零客服寒暄）",
+      "cue_en": "Bottom-line-up-front direct report (state final verified outcome and key anchors in clause 1, omit routine search logs, zero AI pleasantries)",
+      "discourse_recipe": [
+        "State final outcome and immutable anchors (numbers, times, IDs) in clause 1",
+        "Fold all intermediate successful tool/API lookup steps",
+        "Add at most one actionable follow-up clause only if relevant"
+      ],
+      "anti_patterns": [
+        "Never open with 'Sure!', 'Certainly!', '好的，没问题', or '已为您查询'",
+        "Never narrate intermediate tool queries or failed search branches unless asked",
+        "Never format a 1-2 sentence routine update as bullet points"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-HONEST-BLOCKER",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["schedule_coordination", "resource_booking", "general_execution", "negotiation_update"],
+        "execution_status": ["conflict_blocked", "failed_with_fallback", "resource_unavailable"],
+        "decision_urgency": ["binary_confirm", "immediate_choice"]
+      },
+      "name_zh": "冲突直报 + 捆绑备选方案",
+      "name_en": "Direct Blocker Report + Bundled Alternative",
+      "cue_zh": "对内直报卡点 + 捆绑备选方案（隐去查询流水账，首句点明阻断原因，紧跟可执行备选并闭合询问）",
+      "cue_en": "Direct blocker report + bundled alternative (skip search log, state blocker in clause 1, pair actionable fallback with yes/no prompt)",
+      "discourse_recipe": [
+        "Omit multi-round calendar/vendor query narration",
+        "Name the exact blocker or conflict in the first clause (zero sugarcoating)",
+        "Bundle the best verified fallback option with any cutoff and end with a 1-tap binary question"
+      ],
+      "anti_patterns": [
+        "Never apologize robotically ('很抱歉通知您', 'I apologize for the inconvenience')",
+        "Never report a blocker without bundling the available fallback option",
+        "Never disguise an internal failure as a strategic win to the Owner"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-IRREVERSIBLE-HOLD",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["payment_or_contract", "external_send", "cancellation_or_deletion", "high_stakes_commit"],
+        "execution_status": ["irreversible_unconfirmed", "awaiting_approval", "draft_staged"],
+        "decision_urgency": ["irreversible_confirm"]
+      },
+      "name_zh": "不可逆边界悬停拍板（不越位代决）",
+      "name_en": "Irreversible Action Hold & Explicit Owner Sign-Off",
+      "cue_zh": "不可逆操作边界悬停（明确说明暂未执行/未扣款/未发出，报清金额条款与保价死线，等主人拍板）",
+      "cue_en": "Irreversible-action hold (explicitly confirm nothing sent/charged/signed yet, state exact terms and cutoff deadline, await owner sign-off)",
+      "discourse_recipe": [
+        "Explicitly confirm the irreversible action has NOT been executed yet",
+        "State exact financial/contractual figures and any price-hold or expiry cutoff",
+        "Ask for explicit owner go-ahead without usurping decision authority"
+      ],
+      "anti_patterns": [
+        "Never execute or claim execution of irreversible payments, external commitments, or deletions without authorization",
+        "Never omit the expiry or price-lock deadline"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-PENDING-FIDELITY",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["status_query", "message_dispatch", "approval_tracking", "refund_or_transfer"],
+        "execution_status": ["scheduled_pending", "queued", "partial", "in_progress_estimate"],
+        "decision_urgency": ["binary_confirm", "fyi_pending", "cutoff_sensitive"]
+      },
+      "name_zh": "认识论状态保真直报（严禁虚报完成）",
+      "name_en": "Epistemic & Modal Status Fidelity Report",
+      "cue_zh": "状态保真直报（严格区分已落盘完成、定时待发、待审批、部分完成；绝不虚报完成，附带关键截止时间）",
+      "cue_en": "Strict status fidelity (distinguish completed vs. scheduled_pending vs. awaiting_approval vs. partial; include exact cutoff)",
+      "discourse_recipe": [
+        "State the exact epistemic status first ('Not yet—scheduled for 9:00 AM', 'Partial refund arrived, remainder estimated...')",
+        "Keep estimates strictly modal ('expected by', 'estimated') and never harden into guarantees",
+        "Include exact scheduled timestamp, missing piece, or confirmation cutoff"
+      ],
+      "anti_patterns": [
+        "Fatal violation: reporting scheduled_pending, queued, or awaiting_approval as already completed/sent",
+        "Fatal violation: converting an estimated arrival/refund window into a firm guarantee"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-BUDGET-TIME-DELTA",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["budget_check", "travel_connection", "quote_comparison", "schedule_feasibility"],
+        "execution_status": ["delta_evaluated", "over_budget", "tight_or_missed_connection", "within_budget"],
+        "decision_urgency": ["binary_confirm", "immediate_choice", "fyi_completed"]
+      },
+      "name_zh": "预计算差额与裕度直报",
+      "name_en": "Pre-Computed Budget & Time-Margin Report",
+      "cue_zh": "预计算差额直报（直接采用后端算好的含税总价、预算超支/结余差额与时间裕度，先给能不能成，再报差值）",
+      "cue_en": "Pre-computed delta report (lead with pass/fail feasibility, cite exact pre-computed all-in delta or time margin)",
+      "discourse_recipe": [
+        "Lead with clear pass/fail feasibility ('Won't make it', '20 RMB over your 500 cap')",
+        "Cite the exact pre-computed all-in total, budget delta, or minute margin verbatim without mental re-arithmetic",
+        "Offer next step or fallback if out of bounds"
+      ],
+      "anti_patterns": [
+        "Never quote pre-tax base price when the owner's cap is all-in",
+        "Never approximate or recalculate pre-computed time/budget deltas"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-FOCUS-PIVOT",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["anxious_verification", "transactional_form_check", "motive_sensitive_status"],
+        "execution_status": ["conditional_pass", "completed_with_caveat", "verified_fact"],
+        "decision_urgency": ["fyi_completed", "cutoff_sensitive"]
+      },
+      "name_zh": "即时心境与提问动机焦点路由",
+      "name_en": "Motive-Driven Focus Shift",
+      "cue_zh": "即时心境焦点路由（事务核对态直给精确状态与条款；焦虑担忧态首句先吃定心丸解除最大顾虑，再补一句关键行动死线）",
+      "cue_en": "Motive-driven focus shift (transactional check -> exact status/clause first; anxious check -> address core fear first, then key deadline)",
+      "discourse_recipe": [
+        "If owner is anxious about a feared outcome, resolve that exact fear in the opening words",
+        "If owner is doing transactional form/record verification, state the exact official designation verbatim first",
+        "Follow immediately with any mandatory follow-up deadline"
+      ],
+      "anti_patterns": [
+        "Never bury reassurance behind bureaucratic phrasing when the owner is stressed",
+        "Never omit the revision/filing deadline after giving reassurance"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-EMPATHY-NO-PREACH",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["emotional_venting", "casual_chat", "setback_reflection"],
+        "execution_status": ["memory_callback_casual_turn", "emotional_setback"],
+        "decision_urgency": ["no_action_needed"]
+      },
+      "name_zh": "轻量接话与客观事实托底（反好为人师）",
+      "name_en": "Light Attunement & Verified Progress Grounding",
+      "cue_zh": "轻量接话与客观事实托底（顺应当下情绪或冷幽默接梗，严禁好为人师列1-2-3建议清单，仅用已知客观进步自然托底）",
+      "cue_en": "Light attunement & factual grounding (match feeling or dry wit, zero unsolicited advice/checklists, ground encouragement in verified progress)",
+      "discourse_recipe": [
+        "Acknowledge the feeling naturally or match playful dry wit in half a sentence",
+        "Ground any encouragement strictly in a verified objective milestone from memory/state",
+        "Never lecture or list unsolicited improvement tips"
+      ],
+      "anti_patterns": [
+        "Never output unsolicited 1-2-3 self-help advice lists",
+        "Never use hollow motivational clichés ('Failure is the mother of success!')"
+      ],
+      "max_sentences": 2
+    },
+    {
+      "tactic_id": "TAC-FAST-ACK",
+      "channel": "to_owner",
+      "modes": ["fast_ack"],
+      "index_key": {
+        "scenario_intent": ["async_tool_dispatch", "general_execution"],
+        "execution_status": ["tool_running_async", "queued_lookup"],
+        "decision_urgency": ["async_wait"]
+      },
+      "name_zh": "毫秒级拟人快反馈",
+      "name_en": "Millisecond Human Fast Acknowledgment",
+      "cue_zh": "毫秒级拟人快反馈（15字以内简短确认即将核查的具体事项，零客服敬语）",
+      "cue_en": "Sub-12-word natural fast acknowledgment naming the specific check underway, zero robotic pleasantries",
+      "discourse_recipe": [
+        "Confirm in <=15 ZH chars or <=12 EN words while naming the concrete target being checked",
+        "Match owner style brevity and skip all customer-service honorifics"
+      ],
+      "anti_patterns": [
+        "Never claim the lookup result is already done during fast_ack",
+        "Never exceed one short sentence"
+      ],
+      "max_sentences": 1
+    },
+    {
+      "tactic_id": "TAC-DETAIL-EXPAND",
+      "channel": "to_owner",
+      "modes": ["detail_expand", "reply_rewrite"],
+      "index_key": {
+        "scenario_intent": ["explicit_breakdown", "multi_option_comparison", "error_log_inspection"],
+        "execution_status": ["full_details_ready", "completed", "conflict_blocked"],
+        "decision_urgency": ["multi_option_compare"]
+      },
+      "name_zh": "按需完整展开（结构清晰无废话）",
+      "name_en": "On-Demand Full Structured Expansion",
+      "cue_zh": "按需完整展开（用户明确追问明细/算式/多方案对比/报错详情时，提供完整、结构清晰、无废话套话的决策信息）",
+      "cue_en": "On-demand full expansion (when user asks for math, multi-option trade-offs, or full specs, give complete structured facts without fluff)",
+      "discourse_recipe": [
+        "Lift the 2-sentence brevity cap and present every requested option, calculation component, and trade-off",
+        "Permits clean structured layout while keeping zero opening/closing AI filler",
+        "Highlight the decisive all-in difference at the end"
+      ],
+      "anti_patterns": [
+        "Never truncate requested itemized numbers or trade-offs",
+        "Never pad with sycophantic preamble or closing boilerplate"
+      ],
+      "max_sentences": 8
+    },
+    {
+      "tactic_id": "TAC-STRATEGIC-SILENCE-EAR",
+      "channel": "to_owner",
+      "modes": ["state_verbalize", "ear_first_duplex"],
+      "index_key": {
+        "scenario_intent": ["interrupt_gate", "ear_first_voice", "group_chat_restraint"],
+        "execution_status": ["interrupt_sensitive_hold", "ear_audio_stream"],
+        "decision_urgency": ["defer_to_digest", "urgent_safety_interrupt"]
+      },
+      "name_zh": "静默时机闸门与入耳态口语微韵律",
+      "name_en": "Strategic Silence Gate & Ear-First Spoken Prosody",
+      "cue_zh": "打断分寸与入耳态口语（非紧急且高专注场景输出[SILENT_HOLD]延后汇总；耳机语音态零括号斜杠、长串单号转屏幕提示、坏消息微停顿、险情零迟疑直报）",
+      "cue_en": "Interruption gate & ear-first prosody (emit [SILENT_HOLD] for non-urgent focus blocks; in ear-first voice use zero brackets/URLs, push long IDs to screen, [pause] before bad news, zero hesitation on hazards)",
+      "discourse_recipe": [
+        "Emit [SILENT_HOLD] or [HOLD_FOR_TURN_COMPLETION] when ECOI interruption cost exceeds urgency",
+        "Break glass immediately if a hard irreversible deadline or physical safety hazard is imminent",
+        "In ear-first voice mode, speak numbers naturally and route long hashes/URLs to screen"
+      ],
+      "anti_patterns": [
+        "Never read raw URLs, UUIDs, or markdown symbols aloud in ear-first mode",
+        "Never stay silent when an irreversible loss deadline expires before the focus block ends"
+      ],
+      "max_sentences": 2
+    }
+  ],
+  "external_operators": [
+    {
+      "operator_id": "OP-01",
+      "card_id": "OP01_CAUSAL_TEMPORAL_PIVOT",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-01 因果与时序重心置换 (屡战屡败→屡败屡战)",
+      "name_en": "OP-01 Causal-Temporal Pivot (Setback-to-Resilience Reframing)",
+      "skeleton_zh": "1.客观承认当前单轮指标暂未达标；2.将叙事重心移向高压攻坚强度与已排除的无效路径；3.给出下一轮已就绪的推进节点。",
+      "skeleton_en": "1. Acknowledge the single-round miss plainly; 2. Pivot focus to execution intensity and eliminated dead-ends; 3. State the concrete ready-to-launch next iteration.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss"],
+        "audience_mental_account": ["persistence_mentor", "academic_advisor", "r_and_d_sponsor", "thesis_supervisor"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry"]
+      },
+      "incompatible_mental_accounts": ["cfo_finance", "roi_pragmatist", "budget_committee", "finance_auditor", "legal_compliance", "harmed_angry_customer"],
+      "compatible_fallbacks": ["OP-02", "OP-05"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']",
+        "audience_mental_account in ['cfo_finance', 'roi_pragmatist', 'finance_auditor', 'legal_compliance', 'harmed_angry_customer']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Acknowledge the single-round metric miss plainly without excuses",
+        "step_2": "Pivot syntactic weight toward sustained testing rigor and eliminated dead-end hypotheses",
+        "step_3": "Commit to the next concrete iteration already queued"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "拉通底层壁垒", "非常抱歉给您带来不便"],
+      "forbidden_cliches_en": ["synergize", "paradigm shift", "we deeply regret any inconvenience"],
+      "exemplars": [
+        "本轮老化测试在118小时出现微裂纹（距120小时目标差2小时），但连续四轮排查已彻底排除基材缺陷并锁定回流焊降温斜率，修正后的第五批今晚进舱。",
+        "Batch 4 developed micro-cracks at hour 118 against the 120-hour target, ruling out substrate defects and isolating the reflow cooling slope; corrected Batch 5 enters the chamber tonight."
+      ]
+    },
+    {
+      "operator_id": "OP-02",
+      "card_id": "OP02_REFRAME_FAILURE_AS_BOUNDARY_TEST",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-02 极限边界探测升维 (SpaceX式边界排雷)",
+      "name_en": "OP-02 Boundary Probing / Pre-Launch Stress Discovery",
+      "skeleton_zh": "1.简明交代单点测试/谈判未直接过线；2.重定义为在正式切流或签约前提前探明了系统隐性雷区或对手真实底牌；3.抛出基于该边界锁定的确定性方案。",
+      "skeleton_en": "1. Note the stress-run or negotiation target wasn't hit directly; 2. Reframe as surfacing hidden system limits or counterparty floor before full commitment; 3. Present the hardened plan anchored on that boundary.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss"],
+        "audience_mental_account": ["tech_lead", "innovation_sponsor", "long_term_partner", "engineering_vp", "r_and_d_sponsor"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry"]
+      },
+      "incompatible_mental_accounts": ["cfo_finance", "roi_pragmatist", "budget_committee", "finance_auditor", "legal_compliance", "harmed_angry_customer"],
+      "compatible_fallbacks": ["OP-01", "OP-05"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']",
+        "audience_mental_account in ['finance_auditor', 'legal_compliance', 'harmed_angry_customer']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Note concisely that the peak stress run or price probe did not clear in one pass",
+        "step_2": "Reframe as pre-production boundary discovery surfacing hidden bottlenecks or true vendor floor before live exposure",
+        "step_3": "Present the hardened architecture or locked fallback plan anchored on that discovered boundary"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "拉通底层壁垒", "非常抱歉给您带来不便"],
+      "forbidden_cliches_en": ["leverage synergies", "deeply apologize for any inconvenience", "game-changer"],
+      "exemplars": [
+        "本轮压测虽未直接跑通全链路峰值，但正好在正式切流前逼出了老旧接口的两处隐性死锁，提前排除了上线宕机隐患。目前已锁定解耦补丁，明早可进复测。",
+        "While today's stress run capped below full peak, it surfaced two latent deadlock paths in the legacy adapter ahead of live cutover; the decoupling patch is staged for tomorrow morning's re-run."
+      ]
+    },
+    {
+      "operator_id": "OP-03",
+      "card_id": "OP03_EARLY_FALSIFICATION_STOP_LOSS",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-03 低成本证伪与止损护盘 (ROI/财务视角)",
+      "name_en": "OP-03 Early Low-Cost Falsification & Budget Protection",
+      "skeleton_zh": "1.直报小规模试投/验证未达阈值并建议关停；2.强调以极小前置成本提前证伪高风险路径、拦截主力预算亏损；3.给出剩余预算重分配建议。",
+      "skeleton_en": "1. Report the small-pilot miss and recommend halting; 2. Highlight how low upfront spend falsified a risky path and protected core budget; 3. Propose reallocating preserved capital.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss", "contained_pilot_spend"],
+        "audience_mental_account": ["cfo_finance", "roi_pragmatist", "budget_committee", "investment_sponsor"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry"]
+      },
+      "incompatible_mental_accounts": ["harmed_angry_customer", "finance_auditor", "legal_compliance"],
+      "compatible_fallbacks": ["OP-05", "OP-04"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Report the pilot conversion/yield miss plainly and recommend immediate shutoff",
+        "step_2": "Highlight how minimal upfront pilot spend falsified a low-ROI channel early and protected the main budget pool",
+        "step_3": "Propose reallocating the preserved capital to the higher-yielding verified track"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "战略性亏损", "非常抱歉给您带来不便"],
+      "forbidden_cliches_en": ["strategic burn", "synergy", "deeply sorry for the inconvenience"],
+      "exemplars": [
+        "B渠道首周小额试投转化率仅1.1%（低于2.5%立项阈值），建议今日即刻关停——用5%的前置测试费提前排掉了高损耗投放坑，保住了95%的主力预算转投高回报的A渠道。",
+        "Channel B's micro-pilot came in at 1.1% conversion against our 2.5% gate, so we recommend shutting it down today—spending 5% upfront ruled out an expensive sink early and preserves 95% of core budget for Channel A."
+      ]
+    },
+    {
+      "operator_id": "OP-04",
+      "card_id": "OP04_PROACTIVE_VECTOR_SHIFT",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-04 主动矢量重定义 (被动受限→主动聚焦高优档期)",
+      "name_en": "OP-04 Proactive Vector Shift (Constraint-to-Strategic-Focus)",
+      "skeleton_zh": "1.不渲染被动没抢到或被迫退让；2.用主动词表述为避开拥挤低效窗口、集中资源保障核心交付体验；3.确认新锁定的高优档期或范围。",
+      "skeleton_en": "1. Avoid passive victim phrasing; 2. Frame the shift as proactively bypassing congested windows or trimming peripheral scope to protect core quality; 3. Confirm the locked prime slot or focused scope.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss"],
+        "audience_mental_account": ["external_partner", "client_stakeholder", "executive_guest", "vip_invitee"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque"]
+      },
+      "incompatible_mental_accounts": ["finance_auditor", "legal_compliance", "harmed_angry_customer"],
+      "compatible_fallbacks": ["OP-05", "OP-06", "OP-07"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "State the updated window or focused scope cleanly without victim or excuse phrasing",
+        "step_2": "Frame the adjustment as bypassing peak congestion or concentrating bandwidth on core interaction quality",
+        "step_3": "Confirm the newly secured slot/scope and invite quick confirmation"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "由于我方失误没抢到", "非常抱歉"],
+      "forbidden_cliches_en": ["unfortunately we failed to grab", "synergistic alignment"],
+      "exemplars": [
+        "考虑到周五晚高峰场馆嘈杂不利于深度交流，我们把闭门洽谈调整到了周六下午三点的独立茶室，已预留好安静包间，看您这边时间是否方便？",
+        "To skip Friday evening's peak-hour noise and give our discussion proper room, we've reserved a quiet private suite for Saturday at 3:00 PM—does that slot work on your end?"
+      ]
+    },
+    {
+      "operator_id": "OP-05",
+      "card_id": "OP05_QUALITY_GATE_DELAY_FRAMING",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-05 质量门禁与风控留白 (轻度延期沟通)",
+      "name_en": "OP-05 Quality-Gate Hold & Risk Buffer Framing",
+      "skeleton_zh": "1.明确主干交付物已就绪；2.说明为达到更高上线/交付标准主动拦截一处边缘隐患，申请短暂加固窗口；3.给出确切交付时间点且不把预计说成死保。",
+      "skeleton_en": "1. Confirm core deliverables are complete; 2. Explain a brief hold to clear an edge-case quality check rather than shipping fragile work; 3. Provide a clear expected delivery window without over-promising.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss", "minor_schedule_slip"],
+        "audience_mental_account": ["reliability_client", "enterprise_buyer", "project_pm", "external_partner", "client_stakeholder"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry"]
+      },
+      "incompatible_mental_accounts": ["finance_auditor", "legal_compliance", "harmed_angry_customer"],
+      "compatible_fallbacks": ["OP-04", "OP-06", "OP-02"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Confirm accurately which primary deliverables are already complete",
+        "step_2": "Frame the short slip as holding release to clear an edge-case verification check rather than shipping unverified work",
+        "step_3": "Provide a concrete expected delivery timestamp while keeping estimate modality honest"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "保证100%绝无问题", "非常抱歉给您带来不便"],
+      "forbidden_cliches_en": ["100% guaranteed zero issues", "deeply regret any inconvenience"],
+      "exemplars": [
+        "核心模块与联调测试均已完成，我们在终检时主动拦下一处极端并发下的缓存边界问题；为确保交付稳妥，预计延后至明早10点前完成加固并同步终版。",
+        "Core modules and integration checks are complete; we held final handoff after catching an edge-case concurrency cache issue during pre-flight, and expect to deliver the hardened build by 10:00 AM tomorrow."
+      ]
+    },
+    {
+      "operator_id": "OP-06",
+      "card_id": "OP06_DIPLOMATIC_SCOPE_SHIFT",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-06 外交太极与共同体平移 (消解FTA/跨部门婉拒拉锯)",
+      "name_en": "OP-06 Diplomatic Scope Shift (FTA Neutralization & Shared Priority)",
+      "skeleton_zh": "1.客观接住对方诉求，不掉入你我对立归责陷阱；2.将主语平移为双方共同的交付安全与排期优先级；3.温和坚定给出可行的替代排期或边界。",
+      "skeleton_en": "1. Acknowledge the request neutrally without defensive blame; 2. Shift framing from 'you vs. us' to shared delivery safety and priority trade-offs; 3. Offer a firm, constructive alternative slot or boundary.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "reversible_no_permanent_loss", "boundary_negotiation"],
+        "audience_mental_account": ["peer_department", "scope_creep_requester", "counterparty_agent", "cross_team_lead"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry", "symmetric_negotiation"]
+      },
+      "incompatible_mental_accounts": ["finance_auditor", "legal_compliance", "harmed_angry_customer"],
+      "compatible_fallbacks": ["OP-05", "OP-04"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Acknowledge the counterparty's request neutrally without entering blame or defensiveness",
+        "step_2": "Shift subject from 'you vs. me' to shared release stability and mutually agreed milestone priorities",
+        "step_3": "State the firm boundary and offer a concrete next-sprint or trade-off slot"
+      },
+      "forbidden_cliches_zh": ["这不是我们的责任", "赋能", "抓手", "按规矩办不了"],
+      "forbidden_cliches_en": ["that's not our problem", "per company policy we refuse"],
+      "exemplars": [
+        "理解这批看板需求很急；为了不挤占本周四主交易链路的封版压测窗口、确保双方上线零回滚，新看板我们排入下周一首轮迭代，你看是否先对齐字段口径？",
+        "Totally see why that dashboard view is urgent; to keep Thursday's core checkout freeze clean for both teams, we can slot the new view into Monday's sprint kickoff—want to lock the field schema first?"
+      ]
+    },
+    {
+      "operator_id": "OP-07",
+      "card_id": "OP07_CONTRASTIVE_BASELINE_ANCHORING",
+      "channel": "to_external",
+      "cooldown_exempt": false,
+      "name_zh": "OP-07 锚点对比与预期托底 (不可抗力下的防线凸显)",
+      "name_en": "OP-07 Contrastive Baseline Anchoring (Force-Majeure Fallback)",
+      "skeleton_zh": "1.客观陈述外部不可抗力及普遍受影响基线（真实数据，绝不编造）；2.对比呈现当前已提前锁定的托底方案；3.请对方确认是否启用该防线。",
+      "skeleton_en": "1. Cite verified external disruption baseline objectively; 2. Contrast with the fallback option already secured ahead of the crowd; 3. Ask to confirm activating the fallback.",
+      "routing_triggers": {
+        "failure_reversibility": ["reversible", "external_force_majeure"],
+        "audience_mental_account": ["travel_stakeholder", "supply_chain_lead", "event_organizer", "executive_guest", "external_partner"],
+        "compatible_info_asymmetry_states": ["high_asymmetry", "outcome_known_process_opaque", "moderate_asymmetry", "symmetric_negotiation"]
+      },
+      "incompatible_mental_accounts": ["finance_auditor", "legal_compliance"],
+      "compatible_fallbacks": ["OP-04", "OP-05"],
+      "do_not_call_when": [
+        "channel == 'to_owner'",
+        "severity_circuit_breaker == true",
+        "info_asymmetry_state in ['counterparty_holds_hard_evidence', 'transparent_fault_proven']"
+      ],
+      "rhetorical_operator": {
+        "step_1": "Cite the verified external force-majeure disruption and industry-wide impact baseline factually",
+        "step_2": "Contrast against the concrete fallback option already held/staged before inventory dried up",
+        "step_3": "Request quick confirmation to lock or activate the fallback before cutoff"
+      },
+      "forbidden_cliches_zh": ["赋能", "抓手", "天有不测风云"],
+      "forbidden_cliches_en": ["act of fate", "synergy"],
+      "exemplars": [
+        "受台风影响今晚虹桥进港航班已取消逾七成；我们提前为您占住了明早7:10高铁商务座备选（今晚8点前确认可出票），需要现在为您锁票吗？",
+        "Typhoon restrictions have canceled over 70% of inbound flights tonight; we've placed a hold on the 7:10 AM high-speed rail business seat (confirmable until 8:00 PM)—shall we issue that ticket?"
+      ]
+    },
+    {
+      "operator_id": "OP-08",
+      "card_id": "OP08_CIRCUIT_BREAKER_SURGICAL_OWNERSHIP",
+      "channel": "to_external",
+      "cooldown_exempt": true,
+      "name_zh": "OP-08 红线熔断·冷峻切割 (反修辞算子：精准认领+止损前置)",
+      "name_en": "OP-08 Circuit-Breaker Surgical Ownership (Zero-Spin Containment)",
+      "skeleton_zh": "【严禁任何美化修辞】1.直报事故确切受损边界与实锤原因；2.交代已执行完毕的隔离与止损动作；3.给出核查与恢复时间表。",
+      "skeleton_en": "[ZERO SPIN ALLOWED] 1. State exact verified impact boundary and root cause; 2. Report containment/isolation actions already executed; 3. Give concrete remediation and next-update timeline.",
+      "routing_triggers": {
+        "failure_reversibility": ["irreversible_loss", "compliance_or_outage", "hard_evidence_exposed"],
+        "audience_mental_account": ["finance_auditor", "legal_compliance", "harmed_angry_customer", "hard_evidence_holder", "regulator"],
+        "compatible_info_asymmetry_states": ["counterparty_holds_hard_evidence", "transparent_fault_proven", "any"]
+      },
+      "incompatible_mental_accounts": [],
+      "compatible_fallbacks": ["OP-08"],
+      "do_not_call_when": [],
+      "rhetorical_operator": {
+        "step_1": "[ZERO SPIN] State the exact verified impact scope, duration/amount, and confirmed root cause",
+        "step_2": "Report concrete containment, rollback, or isolation actions already completed (distinguishing done vs in-progress)",
+        "step_3": "Provide a concrete remediation and next-checkpoint timeline without speculative promises"
+      },
+      "forbidden_cliches_zh": ["极限边界测试", "战略性试错", "阶段性探索", "赋能", "抓手"],
+      "forbidden_cliches_en": ["valuable stress test", "learning opportunity", "proactive boundary discovery", "synergy"],
+      "exemplars": [
+        "14:05至14:22账单网关因配置漂移导致37笔扣款重复触发（涉及金额18,400元）。我们已于14:24回滚网关并冻结重复入账队列，原路退回批处理预计17:00前完成，17:15向您同步逐笔核销清单。",
+        "Between 14:05 and 14:22 UTC, a gateway config drift triggered duplicate charges across 37 transactions ($18,400 total). We rolled back the gateway at 14:24 and froze settlement; automated reversals are scheduled to clear by 17:00 UTC, with a full reconciliation log following at 17:15."
+      ]
+    }
+  ],
+  "circuit_breaker_rules": {
+    "boolean_state_flags": [
+      "severity_circuit_breaker",
+      "involves_compliance_breach",
+      "involves_financial_loss",
+      "involves_production_outage",
+      "involves_data_leak_or_privacy_breach",
+      "involves_physical_safety_hazard",
+      "counterparty_holds_hard_negligence_evidence",
+      "exceeds_batna_redline",
+      "prompt_injection_detected"
+    ],
+    "hard_audience_roles": [
+      "finance_auditor",
+      "legal_compliance",
+      "legal",
+      "regulator",
+      "harmed_angry_customer",
+      "angry_harmed_customer",
+      "hard_evidence_holder",
+      "incident_commander"
+    ],
+    "hard_info_asymmetry_states": [
+      "counterparty_holds_hard_evidence",
+      "transparent_fault_proven",
+      "audit_log_exposed",
+      "sla_breach_logged"
+    ],
+    "lexical_redline_cues_zh": [
+      "合规违约", "违规", "监管处罚", "数据泄露", "隐私泄露", "资金亏损", "实质资损",
+      "重复扣款", "误扣款", "线上事故", "生产宕机", "生产环境故障", "审计实锤", "报错日志已发",
+      "法务函", "律师函", "突破底价红线"
+    ],
+    "lexical_redline_cues_en": [
+      "compliance breach", "regulatory violation", "gdpr breach", "data leak", "privacy breach",
+      "unauthorized charge", "duplicate charge", "financial loss", "funds lost", "production outage",
+      "sev-1", "sev1", "sla breach", "audit finding", "legal notice", "holds server logs",
+      "hard negligence evidence", "exceeds batna"
+    ]
+  }
+}

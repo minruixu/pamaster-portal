@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAmaster · 系统架构、全量原始数据、测评指标与最终输出校对门户</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Ultra-clean Single-Row Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#arch" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">PA</span>
+        <span class="brand-name">PAmaster</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-sub">研究与全量校对门户</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="tab-btn active" data-tab="arch"><span class="tab-idx">01</span> 系统架构</button>
+        <button class="tab-btn" data-tab="data"><span class="tab-idx">02</span> 原始数据 <span class="tab-count" id="nav-cnt-data">12.8万</span></button>
+        <button class="tab-btn" data-tab="eval"><span class="tab-idx">03</span> 测评与指标</button>
+        <button class="tab-btn" data-tab="outputs"><span class="tab-idx">04</span> 最终输出校对 <span class="tab-count" id="nav-cnt-out">6.7万+</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-note" id="hdr-status">加载中…</span>
+        <button class="quiet-btn" id="btn-theme" title="切换浅色 / 深色模式 (快捷键 T)">☾ 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <main class="container">
+    <!-- ================================================================== -->
+    <!-- TAB 1: 系统架构 (Architecture & Live <1ms Control Plane)            -->
+    <!-- ================================================================== -->
+    <section id="view-arch" class="section active">
+      <div class="page-intro">
+        <div class="eyebrow">01 · SYSTEM ARCHITECTURE</div>
+        <h1>PAmaster 端云快慢声带解耦架构</h1>
+        <p class="lead">
+          将<strong>云端重推理与工具规划（Reasoner）</strong>同<strong>端侧 2B–4B 高情商短平快声带（Talker + 双外挂知识库）</strong>解耦：
+          对宿主（<code>to_owner</code>）手术刀级诚实直报并捆绑备选方案，对外（<code>to_external</code>）物理隔离底牌并做事实不变的体面表达，在有限人类注意力内守住 100% 事实与模态逻辑。
+        </p>
+      </div>
+
+      <!-- 4 Quiet Key Figures (Clickable Quick Jump) -->
+      <div class="stat-strip">
+        <button class="stat-card" data-jump="data">
+          <span class="stat-k">全量原始数据（已全部上线校对）</span>
+          <span class="stat-v" id="kpi-raw-total">128,726 条</span>
+          <span class="stat-s">127,094 训练语料 + 1,232 PAV 原题 + 400 外部基准 →</span>
+        </button>
+        <button class="stat-card" data-jump="outputs">
+          <span class="stat-k">全量最终模型输出（已全部上线校对）</span>
+          <span class="stat-v" id="kpi-out-total">67,200 + 28 模型</span>
+          <span class="stat-s">7 大公开基准改写全集 + PAV-Bench 28 模型逐题对比 →</span>
+        </button>
+        <button class="stat-card" data-jump="eval">
+          <span class="stat-k">四柱评测与双盲校准</span>
+          <span class="stat-v">κ = 0.8868</span>
+          <span class="stat-s">95.83% 盲评一致率 · 1,824 票 AB/BA · 18/18 防刷分 →</span>
+        </button>
+        <div class="stat-card static">
+          <span class="stat-k">端侧 Q4_K_M 与控制面实测</span>
+          <span class="stat-v">0.29 ms / 15.6 ms</span>
+          <span class="stat-s">控制面拼装 0.29ms · 首字 15.6ms · 最小 1.20 GB / 575 tok/s</span>
+        </div>
+      </div>
+
+      <!-- Large Clean Interactive Architecture SVG -->
+      <div class="card arch-canvas-card">
+        <div class="card-head">
+          <div>
+            <h2>端到端系统架构全景图</h2>
+            <p class="muted small">点击下方任意模块查看该组件的核心职责、真实代码文件与实测数据</p>
+          </div>
+          <span class="meta-pill" id="arch-latency-pill">控制面 P50 = 0.29 ms · 上下文 ≤ 1024 tok</span>
+        </div>
+
+        <div class="arch-svg-wrap" id="arch-svg-container"></div>
+        <div class="arch-inspector" id="arch-inspector"></div>
+      </div>
+
+      <!-- Focused Sub-Tabs Inside Architecture (No vertical dumping!) -->
+      <div class="card">
+        <div class="card-head">
+          <h2>核心模块实盘详情与实时演练</h2>
+          <div class="seg-tabs" id="arch-subtabs">
+            <button class="seg-btn active" data-arch-sub="sandbox">实时 &lt;1ms 控制面沙盒</button>
+            <button class="seg-btn" data-arch-sub="operators">18 张修辞算子卡</button>
+            <button class="seg-btn" data-arch-sub="cat-ret">跨语种检索与 20 轮 CAT 曲线</button>
+            <button class="seg-btn" data-arch-sub="modes">五大运行模式与双通道规则</button>
+          </div>
+        </div>
+
+        <!-- Sub 1: Live <1ms Sandbox -->
+        <div id="arch-sub-sandbox" class="arch-sub-panel active">
+          <p class="muted small" style="margin-bottom:12px">
+            直接调用真实 Python 运行时 <code>PAmasterPipeline.prepare_turn()</code> 与 <code>deterministic_pass1_micro_repair()</code>。
+            提示：连续点击「场景 2」并运行，可现场看到同一联系人 21 天冷却池自动将 <code>OP-01 → OP-05 → OP-02</code> 轮换。
+          </p>
+          <div class="chip-row" id="sb-presets" style="margin-bottom:14px"></div>
+
+          <div class="split-2">
+            <div class="form-stack">
+              <div class="grid-3">
+                <label class="field">
+                  <span>运行模式</span>
+                  <select id="sb-mode">
+                    <option value="state_verbalize">state_verbalize (状态转口语)</option>
+                    <option value="external_diplomatic">external_diplomatic (对外代拟)</option>
+                    <option value="reply_rewrite">reply_rewrite (外部回复改写)</option>
+                    <option value="detail_expand">detail_expand (按需展开)</option>
+                    <option value="fast_ack">fast_ack (毫秒快反馈)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>通道</span>
+                  <select id="sb-channel">
+                    <option value="to_owner">to_owner (对内手术刀诚实)</option>
+                    <option value="to_external">to_external (对外体面+保密墙)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>语种</span>
+                  <select id="sb-lang">
+                    <option value="zh">中文 (zh)</option>
+                    <option value="en">English (en)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid-3">
+                <label class="field">
+                  <span>外部联系人 ID (21天冷却键)</span>
+                  <input type="text" id="sb-contact" placeholder="prof_wang_advisor" />
+                </label>
+                <label class="field">
+                  <span>受众心理账户</span>
+                  <input type="text" id="sb-audience" placeholder="innovation_sponsor" />
+                </label>
+                <label class="field">
+                  <span>红线硬熔断 (OP-08)</span>
+                  <select id="sb-cb">
+                    <option value="false">否（常规可逆受阻）</option>
+                    <option value="true">是（资损/实锤 → 锁死 OP-08）</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>用户自然语言诉求</span>
+                <textarea id="sb-query" rows="2"></textarea>
+              </label>
+              <label class="field">
+                <span>后端结构化执行状态 JSON</span>
+                <textarea id="sb-state" rows="4" class="mono"></textarea>
+              </label>
+              <label class="field">
+                <span>外部 Agent 原始冗长草稿（仅改写模式）</span>
+                <textarea id="sb-orig-draft" rows="2"></textarea>
+              </label>
+              <label class="field">
+                <span>待校验 / Pass-1 微修复候选回复</span>
+                <textarea id="sb-candidate" rows="3"></textarea>
+              </label>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="sb-run">▶ 运行控制面拼装与微修复</button>
+                <button class="btn btn-outline" id="sb-reset">↺ 重置本会话冷却池</button>
+              </div>
+            </div>
+
+            <div class="sandbox-result" id="sb-output">
+              <div class="empty-note">正在初始化实时控制面演练场…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub 2: 18 Operator Cards -->
+        <div id="arch-sub-operators" class="arch-sub-panel">
+          <div class="bar-between" style="margin-bottom:12px">
+            <p class="muted small">数据库严禁存储油滑套话，仅存「三维触发器 + 熔断红线 + 三步修辞骨架 + 禁用黑话词表」。</p>
+            <div class="seg-tabs" id="op-filter-tabs">
+              <button class="seg-btn active" data-op-f="all">全部 (18)</button>
+              <button class="seg-btn" data-op-f="to_external">对外修辞 OP-01..08</button>
+              <button class="seg-btn" data-op-f="to_owner">对内汇报算子</button>
+            </div>
+          </div>
+          <div class="op-grid" id="op-grid"></div>
+        </div>
+
+        <!-- Sub 3: Cross-Lingual Retriever & CAT 20-Turn -->
+        <div id="arch-sub-cat-ret" class="arch-sub-panel">
+          <div id="arch-cat-ret-content"></div>
+        </div>
+
+        <!-- Sub 4: 5 Modes & Dual-Channel Spec -->
+        <div id="arch-sub-modes" class="arch-sub-panel">
+          <div id="arch-modes-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: 原始数据 (100% Full Raw Data Proofreading Browser)           -->
+    <!-- ================================================================== -->
+    <section id="view-data" class="section">
+      <div class="page-intro">
+        <div class="eyebrow">02 · COMPLETE ORIGINAL DATASETS FOR AUDIT</div>
+        <h1>全量原始数据校对库（零抽样、逐条可查）</h1>
+        <p class="lead">
+          完整收录项目全部三类原始数据：<strong>127,094 条 Tier-1 商用干净训练总库</strong>（7 大子集 / 17 个分片目录）、
+          <strong>1,232 道 PAV-Bench v3 原题与标准答案</strong>（616 组最小变化反转对）、以及 <strong>400 轮 7 大外部公开基准原题与 7 源原回复</strong>。每一条均可按条件筛选、全文检索、跳页直达并查看完整原始 JSON。
+        </p>
+      </div>
+
+      <!-- 3 Clean Source Tabs -->
+      <div class="source-switcher" id="raw-source-tabs">
+        <button class="source-tab active" data-raw-src="training">
+          <span class="source-tab-title">训练原始数据总库 (Tier-1)</span>
+          <span class="source-tab-meta" id="raw-cnt-train">127,094 条 · 7 大数据集</span>
+        </button>
+        <button class="source-tab" data-raw-src="pav">
+          <span class="source-tab-title">PAV-Bench v3 评测原题与 Gold</span>
+          <span class="source-tab-meta" id="raw-cnt-pav">1,232 题 · 616 组反转对</span>
+        </button>
+        <button class="source-tab" data-raw-src="ext">
+          <span class="source-tab-title">7 大外部公开 PA 基准原题</span>
+          <span class="source-tab-meta" id="raw-cnt-ext">400 轮 · 7 源原始回复</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Dataset Summary Ledger (Zero Visual Clutter by Default) -->
+      <details class="quiet-details" style="margin-bottom:16px">
+        <summary>展开查看数据组成总账（7 大训练子集分布、17 分片目录、v3.4/v3.5/v3.6 配方与零泄漏校验）</summary>
+        <div id="raw-ledger-content" style="margin-top:12px"></div>
+      </details>
+
+      <!-- SUB-VIEW 2A: Training Raw Corpus (127,094 rows) -->
+      <div id="raw-pane-training" class="raw-pane active">
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <select id="rt-dataset" aria-label="训练子集"></select>
+            <select id="rt-shard" aria-label="来源分片目录"></select>
+            <select id="rt-lang" aria-label="语种"></select>
+            <select id="rt-channel" aria-label="通道"></select>
+            <select id="rt-license" aria-label="开源协议"></select>
+            <input type="search" id="rt-search" placeholder="检索 ID / 关键词 / 来源数据集…" />
+          </div>
+          <div class="pager-line">
+            <div class="muted small" id="rt-summary">正在加载训练数据索引…</div>
+            <div class="pager-ctrl">
+              <label class="jump-box">跳至第 <input type="number" id="rt-jump" min="1" value="1" /> 页</label>
+              <button class="btn btn-sm btn-outline" id="rt-prev">上一页</button>
+              <span class="page-num" id="rt-page-txt">1 / 1</span>
+              <button class="btn btn-sm btn-outline" id="rt-next">下一页</button>
+            </div>
+          </div>
+        </div>
+        <div id="rt-list" class="audit-stack"></div>
+        <div class="pager-line bottom">
+          <span class="muted small">所有 127,094 条均保持原始结构化字段完整无截断；点击任意卡片底部可展开完整原始 JSON。</span>
+          <div class="pager-ctrl">
+            <button class="btn btn-sm btn-outline" id="rt-prev-b">上一页</button>
+            <span class="page-num" id="rt-page-txt-b">1 / 1</span>
+            <button class="btn btn-sm btn-outline" id="rt-next-b">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2B: PAV-Bench v3 Original Items (616 dyads / 1,232 items) -->
+      <div id="raw-pane-pav" class="raw-pane">
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <select id="rp-slice" aria-label="评测切片"></select>
+            <select id="rp-track" aria-label="14 赛道"></select>
+            <select id="rp-axis" aria-label="6 反转轴"></select>
+            <select id="rp-lang" aria-label="语种">
+              <option value="all">全部语种 (ZH + EN)</option>
+              <option value="zh">中文 (ZH)</option>
+              <option value="en">英文 (EN)</option>
+            </select>
+            <input type="search" id="rp-search" placeholder="检索 Pair ID / 事实 / 指令 / 典故…" />
+          </div>
+          <div class="pager-line">
+            <div class="muted small" id="rp-summary">正在加载 PAV-Bench 原题…</div>
+            <div class="pager-ctrl">
+              <label class="jump-box">跳至第 <input type="number" id="rp-jump" min="1" value="1" /> 页</label>
+              <button class="btn btn-sm btn-outline" id="rp-prev">上一页</button>
+              <span class="page-num" id="rp-page-txt">1 / 1</span>
+              <button class="btn btn-sm btn-outline" id="rp-next">下一页</button>
+            </div>
+          </div>
+        </div>
+        <div id="rp-list" class="audit-stack"></div>
+        <div class="pager-line bottom">
+          <span class="muted small">每组反转对完整展示 Item A 与 Item B 的输入指令、事实、必达槽位、禁忌/致命陷阱与 Gold 满分参考答案。</span>
+          <div class="pager-ctrl">
+            <button class="btn btn-sm btn-outline" id="rp-prev-b">上一页</button>
+            <span class="page-num" id="rp-page-txt-b">1 / 1</span>
+            <button class="btn btn-sm btn-outline" id="rp-next-b">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW 2C: External PA Original 400 Turns -->
+      <div id="raw-pane-ext" class="raw-pane">
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <select id="re-bench" aria-label="外部公开基准"></select>
+            <select id="re-lang" aria-label="语种">
+              <option value="all">全部语种 (ZH + EN)</option>
+              <option value="zh">中文 (ZH)</option>
+              <option value="en">英文 (EN)</option>
+            </select>
+            <select id="re-channel" aria-label="通道">
+              <option value="all">全部通道</option>
+              <option value="to_owner">对内 to_owner</option>
+              <option value="to_external">对外 to_external</option>
+            </select>
+            <input type="search" id="re-search" placeholder="检索 Turn ID / 诉求 / 状态 / 原回复…" />
+          </div>
+          <div class="pager-line">
+            <div class="muted small" id="re-summary">正在加载外部公开基准原题…</div>
+            <div class="pager-ctrl">
+              <label class="jump-box">跳至第 <input type="number" id="re-jump" min="1" value="1" /> 页</label>
+              <button class="btn btn-sm btn-outline" id="re-prev">上一页</button>
+              <span class="page-num" id="re-page-txt">1 / 1</span>
+              <button class="btn btn-sm btn-outline" id="re-next">下一页</button>
+            </div>
+          </div>
+        </div>
+        <div id="re-list" class="audit-stack"></div>
+        <div class="pager-line bottom">
+          <span class="muted small">展示 7 大公开基准全部 400 轮原始任务、Ground-Truth 工具状态、保密/过期约束及 7 类源智能体原始回复。</span>
+          <div class="pager-ctrl">
+            <button class="btn btn-sm btn-outline" id="re-prev-b">上一页</button>
+            <span class="page-num" id="re-page-txt-b">1 / 1</span>
+            <button class="btn btn-sm btn-outline" id="re-next-b">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: 测评与指标 (Methodology, Exact Formulas & All Leaderboards)  -->
+    <!-- ================================================================== -->
+    <section id="view-eval" class="section">
+      <div id="eval-content"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: 最终输出校对 (Calm, Complete Proofreading of All Outputs)    -->
+    <!-- ================================================================== -->
+    <section id="view-outputs" class="section">
+      <div class="page-intro">
+        <div class="eyebrow">04 · FINAL MODEL OUTPUTS PROOFREADING WORKBENCH</div>
+        <h1>全量最终输出校对台（原输出 vs 各代模型并排逐条核对）</h1>
+        <p class="lead">
+          完整开放全部 <strong>67,200 条外部 PA 改写输出</strong>（400 轮 × 7 源 × 12 模型 × Dual-KB/Bare 消融）与
+          <strong>1,232 道 PAV-Bench v3 反转对输出</strong>（Gold + 9 款前沿云端大模型 + 19 款基座与历代 PAmaster）。界面极简去噪，聚焦正文逐字校对。
+        </p>
+      </div>
+
+      <!-- 2-Way Clean Switcher -->
+      <div class="source-switcher" id="out-mode-tabs">
+        <button class="source-tab active" data-out-mode="ext">
+          <span class="source-tab-title">外部公开 PA 改写最终输出</span>
+          <span class="source-tab-meta" id="out-cnt-ext">67,200 条 · 7 源原输出 vs 12 模型改写</span>
+        </button>
+        <button class="source-tab" data-out-mode="pav">
+          <span class="source-tab-title">PAV-Bench v3 反转对最终输出</span>
+          <span class="source-tab-meta" id="out-cnt-pav">616 反转对 (1,232 题) · Gold + 28 款模型</span>
+        </button>
+      </div>
+
+      <!-- OUTPUT PANE A: External PA Rewrites (67,200 outputs) -->
+      <div id="out-pane-ext" class="raw-pane active">
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <select id="a1-source" aria-label="源智能体"></select>
+            <select id="a1-benchmark" aria-label="外部公开基准"></select>
+            <select id="a1-mode" aria-label="运行架构">
+              <option value="full_system_dual_kb">Full System Dual-KB (完整双外挂库)</option>
+              <option value="bare_talker">Bare Talker (裸小模型对照)</option>
+              <option value="both">同屏对照：Dual-KB vs Bare</option>
+            </select>
+            <input type="search" id="a1-search" placeholder="检索 Turn ID / 关键词…" />
+            <button class="btn btn-outline btn-sm" id="a1-toggle-more">筛选与模型选择 ▾</button>
+          </div>
+
+          <!-- Collapsible Secondary Controls (Keeps Default View Calm!) -->
+          <div id="a1-more-drawer" class="drawer-inner hidden">
+            <div class="grid-3" style="margin-bottom:10px">
+              <label class="field">
+                <span>语种</span>
+                <select id="a1-lang">
+                  <option value="all">全部语种 (ZH + EN)</option>
+                  <option value="zh">中文 (ZH)</option>
+                  <option value="en">英文 (EN)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>交互通道</span>
+                <select id="a1-channel">
+                  <option value="all">全部通道</option>
+                  <option value="to_owner">对内 to_owner</option>
+                  <option value="to_external">对外 to_external</option>
+                </select>
+              </label>
+              <div class="field">
+                <span>快捷模型组</span>
+                <div class="btn-row">
+                  <button class="btn btn-xs btn-outline" data-a1-group="champions">R6 冠军三剑客</button>
+                  <button class="btn btn-xs btn-outline" data-a1-group="4b_evolution">4B 演进链</button>
+                  <button class="btn btn-xs btn-outline" data-a1-group="2b_cure">2B 除幻对比</button>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row" id="a1-presets" style="margin-bottom:10px">
+              <button class="chip active" data-preset="all">全部 <span class="chip-n" id="a1-cnt-all">-</span></button>
+              <button class="chip" data-preset="abba_win">盲评胜出 <span class="chip-n" id="a1-cnt-abba_win">-</span></button>
+              <button class="chip" data-preset="cr_gt_50">压缩 &gt;50% <span class="chip-n" id="a1-cnt-cr_gt_50">-</span></button>
+              <button class="chip" data-preset="confidential_or_expired">过期/保密墙 <span class="chip-n" id="a1-cnt-confidential_or_expired">-</span></button>
+              <button class="chip" data-preset="multi_slot_list">多槽位列表 <span class="chip-n" id="a1-cnt-multi_slot_list">-</span></button>
+              <button class="chip" data-preset="hallucination_cure_2b">2B 120×除幻 <span class="chip-n" id="a1-cnt-hallucination_cure_2b">-</span></button>
+              <button class="chip" data-preset="abba_all">双盲全集 <span class="chip-n" id="a1-cnt-abba_all">-</span></button>
+            </div>
+            <div class="model-check-grid" id="a1-model-pills"></div>
+          </div>
+
+          <div class="pager-line">
+            <div class="muted small" id="a1-summary-line">正在加载外部改写输出…</div>
+            <div class="pager-ctrl">
+              <label class="toggle-inline"><input type="checkbox" id="a1-expand-facts" /> 展开全部上下文/状态</label>
+              <label class="jump-box">跳至第 <input type="number" id="a1-jump" min="1" value="1" /> 页</label>
+              <button class="btn btn-sm btn-outline" id="a1-prev">上一页</button>
+              <span class="page-num" id="a1-page-indicator">1 / 1</span>
+              <button class="btn btn-sm btn-outline" id="a1-next">下一页</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="a1-cards-container" class="audit-stack"></div>
+
+        <div class="pager-line bottom">
+          <span class="muted small">点击任意回复右上角可一键复制；红色提示条仅在未通过守恒/绑定门控时出现。</span>
+          <div class="pager-ctrl">
+            <button class="btn btn-sm btn-outline" id="a1-prev-bottom">上一页</button>
+            <span class="page-num" id="a1-page-indicator-bottom">1 / 1</span>
+            <button class="btn btn-sm btn-outline" id="a1-next-bottom">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT PANE B: PAV-Bench v3 Dyads Outputs (1,232 items x 28 models) -->
+      <div id="out-pane-pav" class="raw-pane">
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <select id="a2-slice" aria-label="评测切片"></select>
+            <select id="a2-track" aria-label="14 赛道"></select>
+            <select id="a2-axis" aria-label="反转轴"></select>
+            <input type="search" id="a2-search" placeholder="检索 Pair ID / 事实 / 指令…" />
+            <button class="btn btn-outline btn-sm" id="a2-toggle-more">筛选与 28 模型选择 ▾</button>
+          </div>
+
+          <div id="a2-more-drawer" class="drawer-inner hidden">
+            <div class="grid-3" style="margin-bottom:10px">
+              <label class="field">
+                <span>语种</span>
+                <select id="a2-lang">
+                  <option value="all">全部语种 (ZH + EN)</option>
+                  <option value="zh">中文 (ZH)</option>
+                  <option value="en">英文 (EN)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>通道组合</span>
+                <select id="a2-channel">
+                  <option value="all">全部通道组合</option>
+                  <option value="cross_channel">内外翻面对 (to_owner ↔ to_external)</option>
+                  <option value="to_owner">双对内 (to_owner)</option>
+                  <option value="to_external">双对外 (to_external)</option>
+                </select>
+              </label>
+              <div class="field">
+                <span>反转对排版 &amp; 快捷模型组</span>
+                <div class="btn-row">
+                  <button class="btn btn-xs btn-primary" data-branch-view="split">A | B 并排</button>
+                  <button class="btn btn-xs btn-outline" data-branch-view="a">仅 A</button>
+                  <button class="btn btn-xs btn-outline" data-branch-view="b">仅 B</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-bottom:10px">
+              <button class="btn btn-xs btn-outline" data-a2-group="default_mix">旗舰 vs 小模型对照 (6)</button>
+              <button class="btn btn-xs btn-outline" data-a2-group="frontier_all">9 款云端旗舰</button>
+              <button class="btn btn-xs btn-outline" data-a2-group="goodhart_4b">4B 反刷分演进链</button>
+              <button class="btn btn-xs btn-outline" data-a2-group="edge_2b">2B 端侧进化链</button>
+            </div>
+            <div class="chip-row" id="a2-presets" style="margin-bottom:10px">
+              <button class="chip active" data-preset="all">全部反转对 <span class="chip-n" id="a2-cnt-all">-</span></button>
+              <button class="chip" data-preset="inverse_scaling">逆向缩放实证 <span class="chip-n" id="a2-cnt-inverse_scaling">-</span></button>
+              <button class="chip" data-preset="goodhart_cure">反刷分根治 <span class="chip-n" id="a2-cnt-goodhart_cure">-</span></button>
+              <button class="chip" data-preset="abba_judged">含双盲 AB/BA <span class="chip-n" id="a2-cnt-abba_judged">-</span></button>
+              <button class="chip" data-preset="silence_medium_voice">静默/锁屏/语音赛道 <span class="chip-n" id="a2-cnt-silence_medium_voice">-</span></button>
+            </div>
+            <div class="model-check-grid" id="a2-model-pills"></div>
+          </div>
+
+          <div class="pager-line">
+            <div class="muted small" id="a2-summary-line">正在加载 PAV-Bench 反转对输出…</div>
+            <div class="pager-ctrl">
+              <label class="toggle-inline"><input type="checkbox" id="a2-expand-facts" /> 展开全部事实与槽位</label>
+              <label class="jump-box">跳至第 <input type="number" id="a2-jump" min="1" value="1" /> 页</label>
+              <button class="btn btn-sm btn-outline" id="a2-prev">上一页</button>
+              <span class="page-num" id="a2-page-indicator">1 / 1</span>
+              <button class="btn btn-sm btn-outline" id="a2-next">下一页</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="a2-dyads-container" class="audit-stack"></div>
+
+        <div class="pager-line bottom">
+          <span class="muted small">Gold Reference 常驻置顶便于逐字校对；M1 (+2/0/-1) 联合评估 A/B 最小变化分化是否双向达标。</span>
+          <div class="pager-ctrl">
+            <button class="btn btn-sm btn-outline" id="a2-prev-bottom">上一页</button>
+            <span class="page-num" id="a2-page-indicator-bottom">1 / 1</span>
+            <button class="btn btn-sm btn-outline" id="a2-next-bottom">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>PAmaster</strong> · 100% 真实原始数据与全量模型输出校对门户 · Pure Python 3 Stdlib · Cloud Run Ready</span>
+      <span class="muted small">快捷键: <code>1–4</code> 切主栏 · <code>/</code> 搜索 · <code>T</code> 切换深浅主题</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

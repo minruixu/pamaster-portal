@@ -1,0 +1,2 @@
+# Pure Python 3 standard library — zero external pip dependencies required.
+# Ready for Google Cloud Run / Antigravity Apps Starter Tier (--no-build).

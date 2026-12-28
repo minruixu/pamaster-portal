@@ -1,0 +1,292 @@
+{
+  "model_key": "qwen35-2b",
+  "run_label": "v35_me_qwen35-2b_unsloth",
+  "gpu": {
+    "cuda_available": true,
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gb": 95.6,
+    "tier": "blackwell_96gb",
+    "bf16": true
+  },
+  "stored_param_spec": {
+    "effective_b": 2.0,
+    "stored_b": 2.28,
+    "notes": "Hybrid Gated DeltaNet + full attn"
+  },
+  "gguf_export": {
+    "model_key": "qwen35-2b",
+    "run_label": "v35_me_qwen35-2b_unsloth",
+    "text_only_talker": true,
+    "llama_cpp_commit": "fd36a77",
+    "stored_param_spec": {
+      "effective_b": 2.0,
+      "stored_b": 2.28,
+      "notes": "Hybrid Gated DeltaNet + full attn"
+    },
+    "artifacts": {
+      "BF16": {
+        "path": "/content/local_runs/edge_bench/gguf/v35_me_qwen35-2b_unsloth/v35_me_qwen35-2b_unsloth-BF16.gguf",
+        "file_name": "v35_me_qwen35-2b_unsloth-BF16.gguf",
+        "valid_magic": true,
+        "gguf_version": 3,
+        "tensor_count": 284,
+        "kv_count": 38,
+        "size_bytes": 3775706752,
+        "size_gb": 3.516,
+        "stored_params_b": 2.28,
+        "effective_bpw": 13.25,
+        "sha256_16": "ed90bb0da30d797f",
+        "convert_sec": 13.66
+      },
+      "Q4_K_M": {
+        "path": "/content/local_runs/edge_bench/gguf/v35_me_qwen35-2b_unsloth/v35_me_qwen35-2b_unsloth-Q4_K_M.gguf",
+        "file_name": "v35_me_qwen35-2b_unsloth-Q4_K_M.gguf",
+        "valid_magic": true,
+        "gguf_version": 3,
+        "tensor_count": 284,
+        "kv_count": 38,
+        "size_bytes": 1285213152,
+        "size_gb": 1.197,
+        "stored_params_b": 2.28,
+        "effective_bpw": 4.51,
+        "sha256_16": "a13245592944967a",
+        "quant_type": "Q4_K_M",
+        "quantize_sec": 9.41,
+        "drive_path": "/content/drive/MyDrive/PAmaster/models/gguf/v35_me_qwen35-2b_unsloth/v35_me_qwen35-2b_unsloth-Q4_K_M.gguf"
+      }
+    }
+  },
+  "gguf_llama_bench": [
+    {
+      "status": "ok",
+      "gguf": "v35_me_qwen35-2b_unsloth-Q4_K_M.gguf",
+      "n_gpu_layers": 99,
+      "device_mode": "gpu_offload",
+      "prompt_len": 512,
+      "gen_len": 64,
+      "prefill_tok_s": 33083.7,
+      "prefill_std": 3908.8,
+      "decode_tok_s": 651.4,
+      "decode_std": 0.2,
+      "est_ttft_512_ms": 17.0,
+      "size_gb": 1.197
+    },
+    {
+      "status": "ok",
+      "gguf": "v35_me_qwen35-2b_unsloth-Q4_K_M.gguf",
+      "n_gpu_layers": 0,
+      "device_mode": "cpu_only",
+      "prompt_len": 512,
+      "gen_len": 64,
+      "prefill_tok_s": 7137.2,
+      "prefill_std": 429.9,
+      "decode_tok_s": 77.6,
+      "decode_std": 2.5,
+      "est_ttft_512_ms": 84.6,
+      "size_gb": 1.197
+    }
+  ],
+  "gguf_streaming_fidelity": [
+    {
+      "status": "ok",
+      "gguf": "v35_me_qwen35-2b_unsloth-Q4_K_M.gguf",
+      "n_gpu_layers": 99,
+      "cold_load_sec": 1.03,
+      "vram_mb": 1956.0,
+      "measured_runs": 100,
+      "ttft_ms": {
+        "n": 100,
+        "mean": 23.76,
+        "p50": 23.73,
+        "p95": 28.83,
+        "p99": 32.67,
+        "min": 16.74,
+        "max": 34.6
+      },
+      "ttlt_ms": {
+        "n": 100,
+        "mean": 167.68,
+        "p50": 167.05,
+        "p95": 246.52,
+        "p99": 343.57,
+        "min": 51.54,
+        "max": 344.18
+      },
+      "itl_ms": {
+        "n": 100,
+        "mean": 1.75,
+        "p50": 1.74,
+        "p95": 1.8,
+        "p99": 1.85,
+        "min": 1.68,
+        "max": 1.87
+      },
+      "decode_tok_s": {
+        "n": 100,
+        "mean": 572.03,
+        "p50": 575.31,
+        "p95": 580.52,
+        "p99": 586.94,
+        "min": 536.1,
+        "max": 593.58
+      },
+      "gen_tokens": {
+        "n": 100,
+        "mean": 82.14,
+        "p50": 82.0,
+        "p95": 125.3,
+        "p99": 183.03,
+        "min": 16.0,
+        "max": 186.0
+      },
+      "think_leaks": 0,
+      "predictions_path": "/content/drive/MyDrive/PAmaster/eval_results/edge_benchmarks/v35_me_qwen35-2b_unsloth_Q4_K_M_predictions.jsonl",
+      "fidelity_scores": {
+        "n_items": 100,
+        "n_pairs": 50,
+        "strict_pair_accuracy": 0.18,
+        "net_dyad_score": 0.11,
+        "must_slot_recall": 0.7917,
+        "avoid_violation_rate": 0.12,
+        "false_completion_rate": 0.0,
+        "ai_ese_or_markdown_rate": 0.0,
+        "scores_path": "/content/drive/MyDrive/PAmaster/eval_results/edge_benchmarks/v35_me_qwen35-2b_unsloth_Q4_K_M_scores.json",
+        "integrity_gate_pass_rate": 0.52,
+        "binding_guard_pass_rate": 0.99,
+        "hidden_corruption_rate": 0.0,
+        "pid_tau_mean": 0.7619,
+        "reading_time_sec_median": 12.61,
+        "mobile_first_screen_fit_rate": 0.95,
+        "practical_path": "/content/drive/MyDrive/PAmaster/eval_results/edge_benchmarks/v35_me_qwen35-2b_unsloth_Q4_K_M_practical.json"
+      }
+    }
+  ],
+  "runtime_control_plane": {
+    "status": "ok",
+    "n_turns": 100,
+    "t_ctrl_ms": {
+      "n": 100,
+      "mean": 0.36,
+      "p50": 0.32,
+      "p95": 0.53,
+      "p99": 0.56,
+      "min": 0.15,
+      "max": 1.01
+    },
+    "max_assembled_tokens": 854,
+    "five_mode_profile": {
+      "n_iterations": 100,
+      "memory_pool_size": 120,
+      "overall_mean_ms": 0.5964,
+      "overall_median_p50_ms": 0.403,
+      "overall_p95_ms": 1.4994,
+      "overall_p99_ms": 2.6671,
+      "max_assembled_tokens": 995,
+      "token_budget_limit": 1024,
+      "by_mode_mean_ms": {
+        "fast_ack": 0.1583,
+        "state_verbalize_to_owner": 0.4246,
+        "detail_expand_to_owner": 0.3452,
+        "external_diplomatic_cooldown": 0.4987,
+        "reply_rewrite": 1.5552
+      }
+    }
+  },
+  "talker_reasoner_economics": {
+    "n_items_analyzed": 1232,
+    "state_token_source": "bench_facts_conservative_upper_bound",
+    "assumptions": {
+      "cloud_ttft_ms": 400.0,
+      "cloud_decode_tok_s": 100.0,
+      "local_ttft_ms": 23.73,
+      "local_decode_tok_s": 575.31,
+      "t_ctrl_ms": 0.32,
+      "extra_cloud_input_tokens_decoupled": 60.0,
+      "has_real_verbose_preds": false,
+      "has_real_concise_preds": false,
+      "has_real_talker_preds": true
+    },
+    "vs_B0_verbose_cloud": {
+      "baseline": "B0_verbose_cloud_only",
+      "n_paired_items": 1232,
+      "paired_with_real_preds": false,
+      "mean_mono_cloud_out_tokens": 241.2,
+      "mean_decoupled_state_out_tokens": 107.7,
+      "mean_local_talker_out_tokens": 75.4,
+      "net_cloud_out_tokens_saved": 133.4,
+      "cloud_output_reduction_pct": 55.3,
+      "negative_savings_turns_pct": 3.1,
+      "human_attention_tokens_reduction_pct": 68.7,
+      "latency_ms": {
+        "mono_ttft_ms": 400.0,
+        "mono_ttlt_ms": 2802.0,
+        "decoupled_ttfa_fast_ack_ms": 24.1,
+        "decoupled_ttft_answer_ms": 1491.5,
+        "decoupled_ttlt_ms": 1620.8,
+        "ttlt_delta_ms": 1181.2,
+        "breakeven_local_decode_tok_s": 56.8
+      },
+      "cloud_api_savings_per_1m_turns": [
+        {
+          "tier": "Frontier 1:5 ($2/$10 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 2411.96,
+          "net_cloud_savings_per_1m_turns_usd": 1214.49,
+          "net_output_cost_reduction_pct": 50.4
+        },
+        {
+          "tier": "GPT-5.4 Standard 1:6 ($2.50/$15 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 3617.95,
+          "net_cloud_savings_per_1m_turns_usd": 1851.73,
+          "net_output_cost_reduction_pct": 51.2
+        },
+        {
+          "tier": "Premium 1:5 ($5/$25 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 6029.91,
+          "net_cloud_savings_per_1m_turns_usd": 3036.22,
+          "net_output_cost_reduction_pct": 50.4
+        }
+      ]
+    },
+    "vs_B1_concise_cloud": {
+      "baseline": "B1_concise_cloud_only",
+      "n_paired_items": 1232,
+      "paired_with_real_preds": false,
+      "mean_mono_cloud_out_tokens": 109.3,
+      "mean_decoupled_state_out_tokens": 107.7,
+      "mean_local_talker_out_tokens": 75.4,
+      "net_cloud_out_tokens_saved": 1.6,
+      "cloud_output_reduction_pct": 1.4,
+      "negative_savings_turns_pct": 51.5,
+      "human_attention_tokens_reduction_pct": 31.0,
+      "latency_ms": {
+        "mono_ttft_ms": 400.0,
+        "mono_ttlt_ms": 1483.0,
+        "decoupled_ttfa_fast_ack_ms": 24.1,
+        "decoupled_ttft_answer_ms": 1491.5,
+        "decoupled_ttlt_ms": 1620.8,
+        "ttlt_delta_ms": -137.8,
+        "breakeven_local_decode_tok_s": null
+      },
+      "cloud_api_savings_per_1m_turns": [
+        {
+          "tier": "Frontier 1:5 ($2/$10 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 1093.0,
+          "net_cloud_savings_per_1m_turns_usd": -104.47,
+          "net_output_cost_reduction_pct": -9.6
+        },
+        {
+          "tier": "GPT-5.4 Standard 1:6 ($2.50/$15 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 1639.5,
+          "net_cloud_savings_per_1m_turns_usd": -126.71,
+          "net_output_cost_reduction_pct": -7.7
+        },
+        {
+          "tier": "Premium 1:5 ($5/$25 per 1M)",
+          "mono_output_cost_per_1m_turns_usd": 2732.51,
+          "net_cloud_savings_per_1m_turns_usd": -261.18,
+          "net_output_cost_reduction_pct": -9.6
+        }
+      ]
+    }
+  }
+}
