@@ -389,7 +389,7 @@
             <tr><td class="nowrap"><code>state_verbalize</code></td><td class="nowrap">${num(byMode.state_verbalize, 3)} ms</td><td class="nowrap"><code>to_owner</code></td><td>后端结构化状态 JSON → 干练自然口语：首句 BLUF、遇阻必捆绑可执行备选方案、零向上粉饰、参谋不决断。</td></tr>
             <tr><td class="nowrap"><code>detail_expand</code></td><td class="nowrap">${num(byMode.detail_expand, 3)} ms</td><td class="nowrap"><code>to_owner</code></td><td>仅在用户显式要求展开明细时放宽首屏行数上限，按需清晰条理展开全部字段。</td></tr>
             <tr><td class="nowrap"><code>external_diplomatic</code></td><td class="nowrap">${num(byMode.external_diplomatic, 3)} ms</td><td class="nowrap"><code>to_external</code></td><td>100% 隔离私密底牌（CWR），按受众心理账户×信息水位路由 OP-01..07；触及资损/合规红线或对方握有实锤强制锁死 OP-08。</td></tr>
-            <tr><td class="nowrap"><code>reply_rewrite</code></td><td class="nowrap">${num(byMode.reply_rewrite, 3)} ms</td><td class="nowrap"><code>双通道</code></td><td>作为跨模型通用前端改写层，将任意外部 Agent 的冗长客服腔长墙无损压缩为手机首屏直达的高情商口语（67,200 轮实证）。</td></tr>
+            <tr><td class="nowrap"><code>reply_rewrite</code></td><td class="nowrap">${num(byMode.reply_rewrite, 3)} ms</td><td class="nowrap"><code>双通道</code></td><td>作为跨模型通用前端改写层，将任意外部 Agent 的冗长客服腔长墙无损压缩为手机首屏直达的高情商口语（89,600 轮实证）。</td></tr>
           </tbody>
         </table>
       </div>
@@ -542,9 +542,38 @@
       });
     });
 
-    // Training filters
-    ["rt-dataset", "rt-shard", "rt-lang", "rt-channel", "rt-license"].forEach((id) => {
+    // Training filters & quick R7/Tier-1 pills
+    document.getElementById("rt-pool").addEventListener("change", () => {
+      document.getElementById("rt-dataset").value = "all";
+      S.rtPage = 1;
+      loadRawTraining();
+    });
+    document.getElementById("rt-dataset").addEventListener("change", () => {
+      const val = document.getElementById("rt-dataset").value;
+      if (val !== "all") {
+        document.getElementById("rt-pool").value = val.startsWith("v36_") ? "curated_v36" : "merged_tier1";
+      }
+      S.rtPage = 1;
+      loadRawTraining();
+    });
+    ["rt-shard", "rt-lang", "rt-channel", "rt-license"].forEach((id) => {
       document.getElementById(id).addEventListener("change", () => { S.rtPage = 1; loadRawTraining(); });
+    });
+    document.querySelectorAll("[data-rt-quick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-rt-quick]").forEach((b) => b.classList.toggle("active", b === btn));
+        const spec = btn.getAttribute("data-rt-quick") || "";
+        if (spec.startsWith("pool:")) {
+          document.getElementById("rt-pool").value = spec.slice(5);
+          document.getElementById("rt-dataset").value = "all";
+        } else if (spec.startsWith("ds:")) {
+          const dsId = spec.slice(3);
+          document.getElementById("rt-pool").value = dsId.startsWith("v36_") ? "curated_v36" : "merged_tier1";
+          document.getElementById("rt-dataset").value = dsId;
+        }
+        S.rtPage = 1;
+        loadRawTraining();
+      });
     });
     let t1 = null;
     document.getElementById("rt-search").addEventListener("input", () => {
@@ -600,18 +629,27 @@
   function populateRawMeta(meta) {
     S.rawMeta = meta;
     const tr = meta.training || {};
+    const curTotal = tr.curated_v36_total_rows || 60026;
+    const t1Total = tr.merged_tier1_total_rows || 127094;
     const totalAll = (tr.grand_total_rows || 0) + (meta.pav_bench?.total_items || 0) + (meta.external_bench?.total_turns || 0);
     document.getElementById("kpi-raw-total").textContent = `${totalAll.toLocaleString()} 条`;
-    document.getElementById("raw-cnt-train").textContent = `${(tr.grand_total_rows || 0).toLocaleString()} 条 · ${(tr.datasets || []).length} 大子集`;
-    document.getElementById("raw-cnt-pav").textContent = `${(meta.pav_bench?.total_items || 0).toLocaleString()} 题 · ${meta.pav_bench?.total_dyads || 0} 反转对`;
+    document.getElementById("raw-cnt-train").textContent = `R7 最终实训 ${curTotal.toLocaleString()} + Tier-1 原始 ${t1Total.toLocaleString()} = ${(tr.grand_total_rows || 0).toLocaleString()} 条`;
+    document.getElementById("raw-cnt-pav").textContent = `${(meta.pav_bench?.total_items || 0).toLocaleString()} 题 (Dev-240 + Test-992) · ${meta.pav_bench?.total_dyads || 0} 反转对`;
     document.getElementById("raw-cnt-ext").textContent = `${meta.external_bench?.total_turns || 0} 轮 · ${meta.external_bench?.total_sources || 0} 源原回复`;
 
+    const curDs = (tr.datasets || []).filter((d) => d.group === "curated_v36");
+    const t1Ds = (tr.datasets || []).filter((d) => d.group !== "curated_v36");
     document.getElementById("rt-dataset").innerHTML =
-      `<option value="all">全部 7 大训练子集 (${(tr.grand_total_rows || 0).toLocaleString()} 条)</option>` +
-      (tr.datasets || []).map((d) => `<option value="${esc(d.id)}">${esc(d.label)} (${d.rows.toLocaleString()})</option>`).join("");
+      `<option value="all">当前所选池内全部子集</option>` +
+      `<optgroup label="★ 第一组：Round-7 最终模型实训数据集 v3.6_dporpo_master (${curTotal.toLocaleString()} 条)">` +
+      curDs.map((d) => `<option value="${esc(d.id)}">${esc(d.label)} (${d.rows.toLocaleString()})</option>`).join("") +
+      `</optgroup>` +
+      `<optgroup label="📚 第二组：上游 Tier-1 全量原始池 merged_tier1 (${t1Total.toLocaleString()} 条)">` +
+      t1Ds.map((d) => `<option value="${esc(d.id)}">${esc(d.label)} (${d.rows.toLocaleString()})</option>`).join("") +
+      `</optgroup>`;
 
     document.getElementById("rt-shard").innerHTML =
-      `<option value="all">全部 17 个分片目录</option>` +
+      `<option value="all">全部来源分片 (${(tr.shards || []).length})</option>` +
       (tr.shards || []).map((s) => `<option value="${esc(s.id)}">${esc(s.id)} (${s.count.toLocaleString()})</option>`).join("");
 
     document.getElementById("rt-lang").innerHTML =
@@ -648,12 +686,12 @@
     document.getElementById("raw-ledger-content").innerHTML = `
       <div class="split-2">
         <div>
-          <h4 style="margin-bottom:8px">7 大 Tier-1 原始训练子集分布（0 条基准泄漏 · 0 条 NC/SA）</h4>
+          <h4 style="margin-bottom:8px">4 大 Round-7 最终实训分卷 (60,026) + 7 大 Tier-1 原始子集 (127,094)（0 基准泄漏）</h4>
           <div class="table-wrap">
             <table class="clean-table">
-              <thead><tr><th>数据集子集</th><th>条数</th><th>分块数</th></tr></thead>
+              <thead><tr><th>数据集分卷</th><th>层级</th><th>条数</th><th>分块数</th></tr></thead>
               <tbody>
-                ${(tr.datasets || []).map((d) => `<tr><td><strong>${esc(d.label)}</strong><div class="muted small"><code>${esc(d.id)}</code></div></td><td class="nowrap"><strong>${d.rows.toLocaleString()}</strong></td><td class="nowrap">${d.chunks}</td></tr>`).join("")}
+                ${(tr.datasets || []).map((d) => `<tr><td><strong>${esc(d.label)}</strong><div class="muted small"><code>${esc(d.id)}</code></div></td><td class="nowrap">${d.group === "curated_v36" ? `<strong style="color:var(--green)">★ R7 最终实训</strong>` : `<span class="muted">Tier-1 原始池</span>`}</td><td class="nowrap"><strong>${d.rows.toLocaleString()}</strong></td><td class="nowrap">${d.chunks}</td></tr>`).join("")}
               </tbody>
             </table>
           </div>
@@ -688,6 +726,7 @@
     const listEl = document.getElementById("rt-list");
     listEl.innerHTML = `<div class="empty-note">正在读取原始数据记录…</div>`;
     const params = new URLSearchParams({
+      pool: document.getElementById("rt-pool").value || "curated_v36",
       dataset: document.getElementById("rt-dataset").value || "all",
       shard: document.getElementById("rt-shard").value || "all",
       lang: document.getElementById("rt-lang").value || "all",
@@ -723,9 +762,41 @@
   function renderRawTrainingCard(item) {
     const r = item.record || {};
     const ds = item.dataset;
+    const isR7 = ds.startsWith("v36_");
     let bodyHtml = "";
 
-    if (ds === "pragmatic_sft_train" || ds === "pragmatic_sft_val") {
+    if (ds === "v36_dporpo_pairs") {
+      const pms = r.prompt_messages || [];
+      const sysTxt = pms.filter((m) => m.role === "system").map((m) => m.content || "").join("\n");
+      const usrTxt = pms.filter((m) => m.role !== "system").map((m) => m.content || "").join("\n\n") || (pms[pms.length - 1]?.content || "");
+      bodyHtml = `
+        <div class="prompt-block">
+          <div class="prompt-label">★ R7 DPO-RPO 输入 Prompt · 负样本类型 (neg_type)：<code>${esc(r.rejected_type || item.mode)}</code> · 视图：<code>${esc(r.format_view || "default")}</code>${r.is_longer_winner ? " · Longer-Winner" : ""}</div>
+          <div class="mono small" style="white-space:pre-wrap;max-height:190px;overflow:auto">${esc(usrTxt)}</div>
+          ${sysTxt ? `<details class="quiet-details" style="margin-top:6px"><summary>展开查看 System Prompt</summary><div class="info-box small" style="margin-top:6px">${esc(sysTxt)}</div></details>` : ""}
+        </div>
+        <div class="field-grid">
+          <div class="info-box ok"><div class="prompt-label">✓ Chosen（R7 正样本 · 真值守恒精炼目标）</div>${esc(r.chosen_text || "")}</div>
+          <div class="info-box bad"><div class="prompt-label">✗ Rejected（R7 负样本 · 原因：${esc(r.rejected_type || item.mode)}）</div>${esc(r.rejected_text || "")}</div>
+        </div>`;
+    } else if (ds === "v36_core_pa_sft_train" || ds === "v36_core_pa_sft_val" || ds === "v36_stage1_warmup_sft") {
+      const msgs = r.messages || [];
+      const sysTxt = msgs.filter((m) => m.role === "system").map((m) => m.content || "").join("\n");
+      const usrTxt = msgs.filter((m) => m.role === "user").map((m) => m.content || "").join("\n---\n");
+      const astTxt = msgs.filter((m) => m.role === "assistant").map((m) => m.content || "").join("\n---\n");
+      bodyHtml = `
+        <div class="field-grid">
+          <div class="info-box">
+            <div class="prompt-label">★ R7 SFT 输入上下文 · 视图 <code>${esc(r.format_view || "default")}</code> · 子集 <code>${esc(r.subset || "—")}</code></div>
+            <div class="mono small" style="white-space:pre-wrap;max-height:200px;overflow:auto">${esc(usrTxt)}</div>
+            ${sysTxt ? `<details class="quiet-details" style="margin-top:6px"><summary>展开查看 System Prompt</summary><div class="small muted" style="margin-top:6px;white-space:pre-wrap">${esc(sysTxt)}</div></details>` : ""}
+          </div>
+          <div class="info-box ok">
+            <div class="prompt-label">🎯 R7 SFT 目标回复 (Assistant Target)${r.operator_id ? ` · 算子 ${esc(r.operator_id)}` : ""}</div>
+            ${esc(astTxt)}
+          </div>
+        </div>`;
+    } else if (ds === "pragmatic_sft_train" || ds === "pragmatic_sft_val") {
       const ctx = r.inference_context || {};
       const stateStr = typeof ctx.backend_execution_state === "object" ? JSON.stringify(ctx.backend_execution_state, null, 2) : String(ctx.backend_execution_state || ctx.facts || "");
       bodyHtml = `
@@ -787,7 +858,7 @@
         <div class="audit-meta">
           <span class="audit-id">#${item.seq.toLocaleString()} · <code>${esc(item.row_id)}</code></span>
           <span class="dot-sep">·</span>
-          <span><code>${esc(item.dataset)}</code></span>
+          <span>${isR7 ? `<strong style="color:var(--green)">★ R7实训</strong> ` : ""}<code>${esc(item.dataset)}</code></span>
           <span class="dot-sep">·</span>
           <span>分片 <code>${esc(item.shard)}</code></span>
           <span class="dot-sep">·</span>
@@ -864,7 +935,7 @@
               <span class="dot-sep">·</span>
               <span>${esc(dy.lang.toUpperCase())} · ${esc(dy.channel_pattern)}</span>
             </div>
-            <span class="muted small">${esc(dy.slices.filter((x) => x !== "all_1232").join(" / "))}</span>
+            <span class="muted small">${dy.slices.filter((x) => x !== "all_1232").map((s) => s === "test_992" ? `<strong style="color:var(--green)">[Held-out Test-992]</strong>` : s === "dev_240" ? `<strong style="color:#d97706">[Dev-240]</strong>` : `[${esc(s)}]`).join(" ")}</span>
           </div>
           <div class="audit-body">
             <div class="dyad-split">
@@ -954,12 +1025,16 @@
   function renderEvalTab(portal) {
     const el = document.getElementById("eval-content");
     const spm = portal.data_evolution?.dev_test_split || {};
+    const st = portal.status || {};
+    const totVotes = (st.total_blind_abba_votes || 2520).toLocaleString();
+    const totRewrites = (st.ext_total_outputs || 89600).toLocaleString();
+    const totExtModels = S.a1Meta?.models?.length || 16;
     el.innerHTML = `
       <div class="page-intro">
         <div class="eyebrow">03 · EVALUATION METHODOLOGY, METRICS &amp; LEADERBOARDS</div>
         <h1>测评方式、四柱指标体系与全量定量榜单</h1>
         <p class="lead">
-          完整说明「<strong>怎么测</strong>」（物理冻结零泄漏双赛道 + 三层非补偿门控 + 1,824 票跨进程双盲 AB/BA 裁判）与「<strong>测什么</strong>」（四大支柱指标精确定义、阈值、反刷分护栏及所有核心实验榜单）。
+          完整说明「<strong>怎么测</strong>」（物理冻结零泄漏双赛道 + 三层非补偿门控 + ${totVotes} 票跨进程双盲 AB/BA 裁判）与「<strong>测什么</strong>」（四大支柱指标精确定义、阈值、反刷分护栏及所有核心实验榜单）。
         </p>
       </div>
 
@@ -967,13 +1042,13 @@
       <div class="card">
         <div class="card-head">
           <h2>一、测评方式全景（How We Evaluate）</h2>
-          <span class="meta-pill">物理零泄漏 · 非补偿门控 · 1,824 票双盲仲裁</span>
+          <span class="meta-pill">物理零泄漏 · 非补偿门控 · ${totVotes} 票双盲仲裁</span>
         </div>
         <div class="grid-3">
           <div class="info-box">
             <div class="prompt-label">Step 1 · 双赛道零泄漏评测集</div>
             <strong>赛道 A · PAV-Bench v3（1,232 题 / 616 反转对）</strong>：14 条原创双语赛道，严格冻结 <code>Dev-240</code>（唯一允许选模诊断）与 <code>Held-out Test-992</code>（单次盲测，SHA-256 <code>${esc((spm.sha256?.test_full_sha256 || "").slice(0, 14))}…</code>），其中 <code>v1_test-252</code> 与 9 款前沿云端大模型同台盲测。<br><br>
-            <strong>赛道 B · 7 大公开外部 PA 基准（400 轮）</strong>：ToolACE、Glaive-FC-v2、MultiWOZ 2.2、PersonaMem-v2、CrossWOZ、DianJin-CSC、ChMap-Data × 7 源 × 12 Talker × 2 模式 = <strong>67,200 轮</strong>。
+            <strong>赛道 B · 7 大公开外部 PA 基准（400 轮）</strong>：ToolACE、Glaive-FC-v2、MultiWOZ 2.2、PersonaMem-v2、CrossWOZ、DianJin-CSC、ChMap-Data × 7 源 × ${totExtModels} Talker × 2 模式 = <strong>${totRewrites} 轮</strong>。
           </div>
           <div class="info-box">
             <div class="prompt-label">Step 2 · 三层非补偿门控与反刷分护栏</div>
@@ -983,7 +1058,7 @@
           </div>
           <div class="info-box">
             <div class="prompt-label">Step 3 · 跨进程双盲位置交换 AB/BA 裁判</div>
-            为防止正则评分陷入词袋刷分（Goodharting），引入<strong>跨进程物理隔离双盲裁判</strong>：每组对决强制执行 AB 与 BA 两次位置交换打分，累计 <strong>1,824 票</strong>（换位对称一致率 <strong>99.6%</strong>），并将自动指标 <code>practical_metrics v1.3</code> 与双盲裁判校准至 <strong>95.83% 一致率（Cohen's κ = 0.8868）</strong>。
+            为防止正则评分陷入词袋刷分（Goodharting），引入<strong>跨进程物理隔离双盲裁判</strong>：每组对决强制执行 AB 与 BA 两次位置交换打分，累计 <strong>${totVotes} 票</strong>（换位对称一致率 <strong>99.6%+</strong>），并将自动指标 <code>practical_metrics v1.3</code> 与双盲裁判校准至 <strong>95.83% 一致率（Cohen's κ = 0.8868）</strong>。
           </div>
         </div>
       </div>
@@ -1208,9 +1283,10 @@
 
   function renderInverseScalingSvg(v1Models) {
     const order = [
-      { id: "v35_dporpo_ep1_qwen35-4b_ablation", label: "PAmaster-Qwen3.5-4B (v3.5 DPO-RPO)", color: "#059669" },
-      { id: "v34_me_gemma4-e4b_unsloth", label: "PAmaster-Gemma4-E4B (v3.4 SimPO)", color: "#10b981" },
-      { id: "v35_me_gemma4-e2b_unsloth", label: "PAmaster-Gemma4-E2B (2.3B 端侧冠军)", color: "#2563eb" },
+      { id: "v36_dporpo_qwen35-4b_unsloth", label: "PAmaster-Qwen3.5-4B (R7 v3.6 DPO-RPO ★)", color: "#059669" },
+      { id: "v36_dporpo_gemma4-e2b_unsloth", label: "PAmaster-Gemma4-E2B (R7 2.3B 盲评三连冠)", color: "#2563eb" },
+      { id: "v35_dporpo_ep1_qwen35-4b_ablation", label: "PAmaster-Qwen3.5-4B (R6 v3.5 DPO-RPO)", color: "#10b981" },
+      { id: "v35_me_gemma4-e2b_unsloth", label: "PAmaster-Gemma4-E2B (R6 2.3B 改写冠军)", color: "#3b82f6" },
       { sep: true, label: "以上 PAmaster 2B–4B 端侧声带  ｜  以下 7 款云端前沿大模型" },
       { id: "gemini-4-hydrogen-high", label: "gemini-4-hydrogen-high", color: "#d97706" },
       { id: "gpt-6.2-sol", label: "gpt-6.2-sol", color: "#d97706" },
@@ -1253,33 +1329,46 @@
   function renderParetoSvg(rows) {
     const q4 = rows.filter((r) => r.format === "Q4_K_M");
     if (!q4.length) return `<div class="muted small">暂无数据</div>`;
-    const W = 720, H = 310, padL = 52, padR = 32, padT = 24, padB = 40;
+    const W = 720, H = 350, padL = 56, padR = 32, padT = 32, padB = 42;
     const maxS = 5.6, maxT = 640;
 
     const frontier = q4.filter((r) => r.pareto_frontier).sort((a, b) => a.size_gb - b.size_gb)
       .map((r) => `${(padL + (r.size_gb / maxS) * (W - padL - padR)).toFixed(1)},${(padT + (1 - r.gpu_sse_tok_s / maxT) * (H - padT - padB)).toFixed(1)}`);
 
-    const pos = {
-      "v35_me_qwen35-2b": { dx: 18, dy: 4, a: "start" },
-      "v32_me_qwen35-4b": { dx: -18, dy: -32, a: "end" },
-      "v35_dporpo_qwen35-4b": { dx: -18, dy: 34, a: "end" },
-      "v35_me_gemma4-e2b": { dx: 18, dy: -36, a: "start" },
-      "v35_me_gemma4-e4b": { dx: -20, dy: -30, a: "end" },
-      "v33_me_gemma4-e4b": { dx: -20, dy: 34, a: "end" },
-    };
+    const buckets = {};
+    const sorted = [...q4].sort((a, b) => (b.gpu_sse_tok_s || 0) - (a.gpu_sse_tok_s || 0));
+    for (const r of sorted) {
+      const bk = (Number(r.size_gb) || 0).toFixed(1);
+      if (!buckets[bk]) buckets[bk] = [];
+      buckets[bk].push(r);
+    }
+    const labelMeta = new Map();
+    for (const [bk, grp] of Object.entries(buckets)) {
+      const bNum = parseFloat(bk);
+      const step = 33;
+      let alignLeft = false, startY = 40;
+      if (bNum < 1.8) { alignLeft = false; startY = 40; }
+      else if (bNum < 2.9) { alignLeft = true; startY = 136; }
+      else if (bNum < 3.9) { alignLeft = false; startY = 104; }
+      else { alignLeft = true; startY = 216; }
+      grp.forEach((r, idx) => labelMeta.set(r.run_label, { ty: startY + idx * step, alignLeft }));
+    }
 
-    const dots = q4.map((r, i) => {
+    const dots = sorted.map((r) => {
       const x = padL + (r.size_gb / maxS) * (W - padL - padR);
       const y = padT + (1 - r.gpu_sse_tok_s / maxT) * (H - padT - padB);
-      const col = r.pareto_frontier ? "#059669" : "#2563eb";
+      const isR7 = String(r.run_label || "").startsWith("v36");
+      const col = r.pareto_frontier ? "#059669" : isR7 ? "#7c3aed" : "#2563eb";
       const nm = String(r.run_label || "").replace("_unsloth", "");
-      const cfg = pos[nm] || { dx: r.size_gb > 3.5 ? -18 : 18, dy: i % 2 ? 26 : -26, a: r.size_gb > 3.5 ? "end" : "start" };
-      const tx = x + cfg.dx, ty = y + cfg.dy;
+      const meta = labelMeta.get(r.run_label) || { ty: y, alignLeft: r.size_gb > 3.5 };
+      const tx = meta.alignLeft ? x - 16 : x + 16;
+      const ty = meta.ty;
+      const anc = meta.alignLeft ? "end" : "start";
       return `<g>
-        <line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty - 2).toFixed(1)}" stroke="${col}" stroke-width="1" opacity="0.45"/>
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.pareto_frontier ? 7 : 5.5}" fill="${col}"/>
-        <text x="${tx.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${cfg.a}" fill="currentColor" font-size="11.5" font-weight="700">${esc(nm)}</text>
-        <text x="${tx.toFixed(1)}" y="${(ty + 11).toFixed(1)}" text-anchor="${cfg.a}" fill="var(--muted)" font-size="10">${num(r.size_gb, 2)}GB · TTFT ${num(r.ttft_p50_ms, 1)}ms · CPU ${num(r.cpu_tok_s, 1)}t/s</text>
+        <line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty - 1).toFixed(1)}" stroke="${col}" stroke-width="1.1" opacity="0.45"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.pareto_frontier ? 7.5 : 5.5}" fill="${col}"/>
+        <text x="${tx.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="currentColor" font-size="11" font-weight="700">${r.pareto_frontier ? "★ " : ""}${esc(nm)}</text>
+        <text x="${tx.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="var(--muted)" font-size="10">${num(r.size_gb, 2)}GB · TTFT ${num(r.ttft_p50_ms, 1)}ms · CPU ${num(r.cpu_tok_s, 1)}t/s</text>
       </g>`;
     }).join("");
 
@@ -1351,9 +1440,10 @@
         const g = btn.getAttribute("data-a1-group");
         const avail = new Set((S.a1Meta?.models || []).map((m) => m.id));
         const map = {
+          r7_champions: ["v36_dporpo_gemma4-e2b_unsloth", "v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e4b_unsloth", "v36_dporpo_qwen35-2b_unsloth"],
           champions: ["v35_me_gemma4-e2b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "v35_me_qwen35-2b_unsloth"],
-          "4b_evolution": ["v35_dporpo_ep1_qwen35-4b_ablation", "v35_dporpo_qwen35-4b_unsloth", "v34_me_gemma4-e4b_unsloth", "v33_me_gemma4-e4b_unsloth"],
-          "2b_cure": ["v35_me_gemma4-e2b_unsloth", "v3_fast_gemma4-e2b_unsloth", "v35_me_qwen35-2b_unsloth", "v3_fast_qwen35-2b_unsloth"],
+          "4b_evolution": ["v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e4b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "v34_me_gemma4-e4b_unsloth", "v33_me_gemma4-e4b_unsloth"],
+          "2b_cure": ["v36_dporpo_gemma4-e2b_unsloth", "v35_me_gemma4-e2b_unsloth", "v3_fast_gemma4-e2b_unsloth", "v36_dporpo_qwen35-2b_unsloth"],
         };
         S.a1Models = (map[g] || []).filter((m) => avail.has(m));
         renderA1Pills();
@@ -1406,10 +1496,11 @@
         const g = btn.getAttribute("data-a2-group");
         const avail = new Set((S.a2Meta?.models || []).map((m) => m.id));
         const map = {
-          default_mix: ["v35_dporpo_ep1_qwen35-4b_ablation", "v35_me_gemma4-e2b_unsloth", "v34_me_gemma4-e4b_unsloth", "claude-sonnet-5-5-high", "claude-opus-5-5-high", "gpt-6.3-astra"],
-          frontier_all: ["v35_dporpo_ep1_qwen35-4b_ablation", "claude-sonnet-5-5-high", "claude-opus-5-5-high", "gpt-6.3-astra", "gpt-6.2-sol", "gemini-4-hydrogen-high", "gemini-4-neon-high", "gemini-4-carbon-high"],
-          goodhart_4b: ["v35_dporpo_ep1_qwen35-4b_ablation", "v35_dporpo_qwen35-4b_unsloth", "v34_me_gemma4-e4b_unsloth", "v33_me_gemma4-e4b_unsloth", "base_gemma4-e4b"],
-          edge_2b: ["v35_me_gemma4-e2b_unsloth", "v35_me_qwen35-2b_unsloth", "v3_fast_gemma4-e2b_unsloth", "base_gemma4-e2b", "base_qwen35-2b"],
+          r7_vs_frontier: ["v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e2b_unsloth", "v36_dporpo_gemma4-e4b_unsloth", "claude-sonnet-5-5-high", "claude-opus-5-5-high", "gpt-6.3-astra"],
+          default_mix: ["v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e2b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "claude-sonnet-5-5-high", "claude-opus-5-5-high", "gpt-6.3-astra"],
+          frontier_all: ["v36_dporpo_qwen35-4b_unsloth", "claude-sonnet-5-5-high", "claude-opus-5-5-high", "gpt-6.3-astra", "gpt-6.2-sol", "gemini-4-hydrogen-high", "gemini-4-neon-high", "gemini-4-carbon-high"],
+          goodhart_4b: ["v36_dporpo_qwen35-4b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "v34_me_gemma4-e4b_unsloth", "v33_me_gemma4-e4b_unsloth", "base_gemma4-e4b"],
+          edge_2b: ["v36_dporpo_gemma4-e2b_unsloth", "v36_dporpo_qwen35-2b_unsloth", "v35_me_gemma4-e2b_unsloth", "v3_fast_gemma4-e2b_unsloth", "base_gemma4-e2b"],
         };
         S.a2Models = (map[g] || []).filter((m) => avail.has(m));
         renderA2Pills();
@@ -1425,6 +1516,7 @@
   function populateOutputMeta(a1Meta, a2Meta) {
     S.a1Meta = a1Meta;
     S.a2Meta = a2Meta;
+    document.getElementById("kpi-out-total").textContent = `${a1Meta.total_outputs.toLocaleString()} + ${a2Meta.models.length} 模型`;
     document.getElementById("out-cnt-ext").textContent = `${a1Meta.total_outputs.toLocaleString()} 条 · 7 源原输出 vs ${a1Meta.models.length} 模型改写`;
     document.getElementById("out-cnt-pav").textContent = `${a2Meta.total_dyads} 反转对 (${a2Meta.total_items.toLocaleString()} 题) · Gold + ${a2Meta.models.length} 模型`;
 
@@ -1435,7 +1527,10 @@
       a1Meta.benchmarks.map((b) => `<option value="${esc(b.id)}">${esc(b.short)} · ${esc(b.desc)}</option>`).join("");
 
     const a1Avail = new Set(a1Meta.models.map((m) => m.id));
-    S.a1Models = ["v35_me_gemma4-e2b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "v35_me_qwen35-2b_unsloth"].filter((m) => a1Avail.has(m));
+    S.a1Models = ["v36_dporpo_gemma4-e2b_unsloth", "v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e4b_unsloth", "v36_dporpo_qwen35-2b_unsloth"].filter((m) => a1Avail.has(m));
+    if (!S.a1Models.length) {
+      S.a1Models = ["v35_me_gemma4-e2b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "v35_me_qwen35-2b_unsloth"].filter((m) => a1Avail.has(m));
+    }
     renderA1Pills();
 
     document.getElementById("a2-slice").innerHTML = a2Meta.slices.map((s) => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
@@ -1447,7 +1542,7 @@
       a2Meta.axes.map((a) => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join("");
 
     const a2Avail = new Set(a2Meta.models.map((m) => m.id));
-    S.a2Models = ["v35_dporpo_ep1_qwen35-4b_ablation", "v35_me_gemma4-e2b_unsloth", "claude-sonnet-5-5-high", "gpt-6.3-astra"].filter((m) => a2Avail.has(m));
+    S.a2Models = ["v36_dporpo_qwen35-4b_unsloth", "v36_dporpo_gemma4-e2b_unsloth", "v35_dporpo_ep1_qwen35-4b_ablation", "claude-sonnet-5-5-high", "gpt-6.3-astra"].filter((m) => a2Avail.has(m));
     renderA2Pills();
   }
 
@@ -1719,6 +1814,8 @@
           <span>${esc(dy.axis_label)}</span>
           <span class="dot-sep">·</span>
           <span>${esc(dy.lang.toUpperCase())} · ${esc(dy.channel_pattern)}</span>
+          <span class="dot-sep">·</span>
+          <span>${(dy.slices || []).filter((s) => s !== "all_1232").map((s) => s === "test_992" ? `<strong style="color:var(--green)">[Held-out Test-992]</strong>` : s === "dev_240" ? `<strong style="color:#d97706">[Dev-240]</strong>` : `[${esc(s)}]`).join(" ")}</span>
         </div>
         <div class="audit-meta">${scoreStrip}</div>
       </div>

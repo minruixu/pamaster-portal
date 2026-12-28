@@ -4,7 +4,7 @@
 Zero third-party pip dependencies (pure Python 3.9+ / 3.13 / 3.14 standard library).
 Built for Google Cloud Run / Antigravity Apps Starter Tier (`--no-build`, `0.0.0.0:$PORT`):
   - Fast cold start via lazy LRU-cached gzipped real-data corpora (`<400ms` boot, low RSS)
-  - 100% REAL benchmark data: 67,200 Arena 1 rewrites + 1,232 PAV-Bench v3 items (28 models)
+  - 100% REAL benchmark & training data: 187,120 training rows (60,026 Round-7 `curated_v36` final + 127,094 `merged_tier1`), 89,600 Arena 1 rewrites (224 corpora), 1,232 PAV-Bench v3 items (32 models), and 2,520 blind AB/BA votes
   - Per-visitor isolated `<1ms` live `pamaster_runtime` sandbox (`PAmasterPipeline.prepare_turn`)
   - Live `practical_metrics.py v1.3` + `binding_guard.py v1.0` + `score_predictions.py v3.1.2`
   - Transparent gzip HTTP compression, `/health` probe, and graceful `SIGTERM` handling
@@ -290,6 +290,42 @@ ORIG_SOURCE_META: dict[str, dict[str, str]] = {
 }
 
 MODEL_CATALOG: dict[str, dict[str, Any]] = {
+    "v36_dporpo_qwen35-4b_unsloth": {
+        "label": "v36_dporpo_qwen35-4b [R7 4B 全场总冠军 · Test-992 46.8%]",
+        "short": "PAmaster-Qwen3.5-4B (R7 v3.6 DPO-RPO)",
+        "group": "pamaster_r7",
+        "round": "R7 (v3.6 DPO-RPO)",
+        "size": "4.0B (2.55GB Q4_K_M ★Pareto)",
+        "badge": "Test-992 46.8% & v1_test 70.6% 历史最高 · 外部改写 82.4%",
+        "priority": 4,
+    },
+    "v36_dporpo_gemma4-e2b_unsloth": {
+        "label": "v36_dporpo_gemma4-e2b [R7 2.3B 盲评三连冠 · 胜GPT-6.3/6.2!]",
+        "short": "PAmaster-Gemma4-E2B (R7 v3.6)",
+        "group": "pamaster_r7",
+        "round": "R7 (v3.6)",
+        "size": "2.3B (3.18GB Q4_K_M · 19.1ms TTFT)",
+        "badge": "2B Test-992 第一 (40.5%) · 双盲正面击败 gpt-6.3-astra (5:3) & gpt-6.2-sol (6:3) & 原语料 (5:1)",
+        "priority": 5,
+    },
+    "v36_dporpo_gemma4-e4b_unsloth": {
+        "label": "v36_dporpo_gemma4-e4b [R7 4B 外部改写冠军 · 83.3%]",
+        "short": "PAmaster-Gemma4-E4B (R7 v3.6)",
+        "group": "pamaster_r7",
+        "round": "R7 (v3.6)",
+        "size": "4.5B (4.94GB Q4_K_M)",
+        "badge": "4B 外部改写 #1 (83.3%) · 双盲胜原语料 (7.10 vs 7.02)",
+        "priority": 6,
+    },
+    "v36_dporpo_qwen35-2b_unsloth": {
+        "label": "v36_dporpo_qwen35-2b [R7 2B 极轻冠军 · 1.20GB 81.0%改写]",
+        "short": "PAmaster-Qwen3.5-2B (R7 v3.6 DPO-RPO)",
+        "group": "pamaster_r7",
+        "round": "R7 (v3.6 DPO-RPO)",
+        "size": "2.0B (1.20GB Q4_K_M ★Pareto)",
+        "badge": "1.2GB 达 Test-992 39.5% & 81.0% 外部改写 · 80.9t/s 纯CPU",
+        "priority": 7,
+    },
     "v35_me_gemma4-e2b_unsloth": {
         "label": "v35_me_gemma4-e2b [2.3B 外部改写总冠军]",
         "short": "PAmaster-Gemma4-E2B (v3.5)",
@@ -997,10 +1033,20 @@ class LiveRuntimeSandbox:
 
 
 # ---------------------------------------------------------------------------
-# Complete 127,094-Row Raw Tier-1 Dataset Browser (SQLite Index + Chunk LRU)
+# Complete 187,120-Row Training Dataset Browser (60,026 Curated v3.6 + 127,094 Tier-1)
 # ---------------------------------------------------------------------------
+DATASET_ALIASES: dict[str, str] = {
+    "core_pa_sft_train": "v36_core_pa_sft_train",
+    "simpo_pairs": "v36_dporpo_pairs",
+    "dpo_rpo_pairs": "v36_dporpo_pairs",
+    "core_pa_sft_val": "v36_core_pa_sft_val",
+    "stage1_warmup_sft": "v36_stage1_warmup_sft",
+    "tier1_retrieval_triplets": "retrieval_triplets",
+}
+
+
 class RawDatasetStore:
-    """Zero-RAM-bloat browser over all 127,094 original Tier-1 training rows."""
+    """Zero-RAM-bloat browser over all 60,026 Round-7 `curated_v36` + 127,094 `merged_tier1` training rows."""
 
     def __init__(self, root_dir: Path) -> None:
         self.root_dir = root_dir
@@ -1042,12 +1088,18 @@ class RawDatasetStore:
         self._chunk_lru.set(ck, rows)
         return rows
 
-    def _search_matching_seqs(self, q_low: str, dataset_filter: str) -> list[int]:
-        ds_keys = (
-            [dataset_filter]
-            if dataset_filter != "all"
-            else [d["id"] for d in self.stats.get("datasets", [])]
-        )
+    def _allowed_ds_keys_for_pool(self, pool_filter: str) -> list[str]:
+        all_ds = self.stats.get("datasets", [])
+        if pool_filter in ("curated_v36", "merged_tier1"):
+            return [d["id"] for d in all_ds if d.get("group") == pool_filter]
+        return [d["id"] for d in all_ds]
+
+    def _search_matching_seqs(self, q_low: str, dataset_filter: str, pool_filter: str = "all") -> list[int]:
+        pool_keys = self._allowed_ds_keys_for_pool(pool_filter)
+        if dataset_filter != "all":
+            ds_keys = [dataset_filter] if (pool_filter == "all" or dataset_filter in pool_keys) else []
+        else:
+            ds_keys = pool_keys
         matched: list[int] = []
         for dk in ds_keys:
             sp_path = self.root_dir / dk / "_search.tsv.gz"
@@ -1067,7 +1119,9 @@ class RawDatasetStore:
         if not self.db_path.exists():
             return {"total_matching": 0, "page": 1, "page_size": 15, "total_pages": 1, "items": []}
 
-        ds_filter = (params.get("dataset", ["all"])[0] or "all").strip()
+        pool_filter = (params.get("pool", ["all"])[0] or "all").strip()
+        raw_ds_filter = (params.get("dataset", ["all"])[0] or "all").strip()
+        ds_filter = DATASET_ALIASES.get(raw_ds_filter, raw_ds_filter)
         shard_filter = (params.get("shard", ["all"])[0] or "all").strip()
         lang_filter = (params.get("lang", ["all"])[0] or "all").strip()
         chan_filter = (params.get("channel", ["all"])[0] or "all").strip()
@@ -1078,6 +1132,17 @@ class RawDatasetStore:
 
         where_clauses: list[str] = []
         args: list[Any] = []
+
+        if pool_filter in ("curated_v36", "merged_tier1") and ds_filter == "all":
+            pool_dids = [
+                self.dim_val_to_id.get("ds", {}).get(k)
+                for k in self._allowed_ds_keys_for_pool(pool_filter)
+                if self.dim_val_to_id.get("ds", {}).get(k) is not None
+            ]
+            if not pool_dids:
+                return {"total_matching": 0, "page": 1, "page_size": page_size, "total_pages": 1, "items": []}
+            where_clauses.append(f"ds_id IN ({','.join('?' for _ in pool_dids)})")
+            args.extend(pool_dids)
 
         def add_dim_filter(col: str, dim: str, val: str) -> bool:
             if val == "all":
@@ -1102,7 +1167,7 @@ class RawDatasetStore:
         search_capped = False
         if q:
             q_low = q.lower()
-            matched_seqs = self._search_matching_seqs(q_low, ds_filter)
+            matched_seqs = self._search_matching_seqs(q_low, ds_filter, pool_filter)
             if not matched_seqs:
                 return {"total_matching": 0, "page": 1, "page_size": page_size, "total_pages": 1, "items": []}
             if len(matched_seqs) >= 4000:
@@ -1334,7 +1399,7 @@ class PortalStore:
                 raw_winner = str(r.get("result", "unknown"))
                 winner = (
                     "pamaster"
-                    if raw_winner in ("pamaster", "pamaster_v34", "pamaster_v35", "rewrite", "talker")
+                    if raw_winner in ("pamaster", "pamaster_v34", "pamaster_v35", "pamaster_v36", "rewrite", "talker")
                     else raw_winner
                 )
                 norm_v = {
@@ -1600,6 +1665,10 @@ class PortalStore:
                 self.control_plane_bench = benchmark_control_plane_latency(n_iterations=80)
             warm_models = [
                 "__gold__",
+                "v36_dporpo_qwen35-4b_unsloth",
+                "v36_dporpo_gemma4-e2b_unsloth",
+                "v36_dporpo_gemma4-e4b_unsloth",
+                "v36_dporpo_qwen35-2b_unsloth",
                 "claude-sonnet-5-5-high",
                 "claude-opus-5-5-high",
                 "gpt-6.3-astra",
@@ -2594,7 +2663,7 @@ class PortalStore:
                 "pav_items": len(self.pav_items_by_id),
                 "pav_dyads": len(self.pav_dyads),
                 "pav_models_count": len(self.pav_models),
-                "total_blind_abba_votes": 1824,
+                "total_blind_abba_votes": self.total_ext_abba_votes + self.total_pav_abba_votes,
                 "indexed_abba_pair_votes": self.total_ext_abba_votes + self.total_pav_abba_votes,
                 "v36_models_discovered": v36_discovered,
                 "round7_g4_pipeline": {
@@ -2685,28 +2754,28 @@ class PortalStore:
                 ],
                 "abba_causal_matchups": [
                     {
-                        "matchup": "v34 Grounded SimPO vs v33 Ungrounded SimPO (4B)",
+                        "matchup": "2.3B v36_dporpo_gemma4-e2b vs 云端旗舰 gpt-6.3-astra / gpt-6.2-sol / 公开原回复 (R7)",
+                        "votes": "126 票跨进程隔离双盲 AB/BA",
+                        "score": "5:3 (62.5%) / 6:3 (66.7%) / 5:1 (83.3%)",
+                        "insight": "端侧 2.3B 小模型 (19.1ms TTFT) 双盲决胜胜率与综合均分全面反超前沿云端大模型 (对原语料 7.60/8.0 创历史最高，21/21 100% 换位对称)",
+                    },
+                    {
+                        "matchup": "4B v36_dporpo_{qwen35-4b, gemma4-e4b} vs 公开原回复 & gpt-6.3-astra (R7)",
+                        "votes": "252 票跨进程隔离双盲 AB/BA",
+                        "score": "对原回复均胜 (7.17 & 7.10 vs 7.02)",
+                        "insight": "对 gpt-6.3-astra 决胜胜率跨三轮单调跃升 (0% -> 14.3% -> 25.0%)，0 例 both_bad",
+                    },
+                    {
+                        "matchup": "v34 Grounded SimPO vs v33 Ungrounded SimPO (4B PAV-Bench)",
                         "votes": "36/36 AB/BA 100% 对称",
                         "score": "14 : 6 (70.0% 决胜胜率)",
                         "insight": "盲评通过率 27.8% -> 50.0% (+22.2pp)，揭穿词袋正则刷分 (Goodharting)",
                     },
                     {
-                        "matchup": "v34 SimPO (ep1) vs v35 Pure SFT (ep2) (4B Gemma-4)",
-                        "votes": "36/36 AB/BA 100% 对称",
-                        "score": "18 : 6 (75.0% 决胜胜率)",
-                        "insight": "证明偏好对齐不可或缺：抑制条件极性翻转与算术漂移，与 v1.3 预测 100% 同向",
-                    },
-                    {
-                        "matchup": "v35 DPO-RPO (ep1) vs v35 Pure SFT (ep2) (4B Qwen3.5)",
-                        "votes": "36/36 AB/BA 100% 对称",
-                        "score": "9 : 6 (60.0% 决胜胜率)",
-                        "insight": "Focus / Naturalness / Tact / Economy 四项人工维度全线胜出，7/7 外部源一致超越 SFT",
-                    },
-                    {
-                        "matchup": "2.3B v35_me_gemma4-e2b vs 云端旗舰 gpt-6.3-astra (外部改写)",
-                        "votes": "跨进程隔离 AB/BA 双盲",
-                        "score": "均分 7.00/8.0 vs 6.74/8.0",
-                        "insight": "3.18GB 端侧 2.3B 小模型双盲综合质量均分正面反超前沿云端大模型；对公开原回复决胜胜率 66.7%",
+                        "matchup": "v34 SimPO (ep1) vs v35 Pure SFT (ep2) & v35 DPO-RPO vs SFT (4B)",
+                        "votes": "72/72 AB/BA 100% 对称",
+                        "score": "18 : 6 (75%) & 9 : 6 (60%)",
+                        "insight": "证明偏好对齐不可或缺：抑制条件极性翻转与算术漂移，Focus/Natural/Tact/Economy 全线胜出",
                     },
                 ],
             },

@@ -5,6 +5,56 @@
   "pid_tau_sec": 3.0,
   "mobile_glance_max_read_sec": 20.0,
   "models": {
+    "base_gemma4-e2b": {
+      "model": "base_gemma4-e2b",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 19.92,
+        "reading_time_sec_mean": 22.01,
+        "listening_time_sec_median": 31.6,
+        "mobile_first_screen_fit_rate": 0.506,
+        "decision_closure_rate": 0.5806,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.6321,
+        "clause1_bluf_to_owner_rate": 0.69,
+        "clause1_bluf_to_external_rate": 0.5855,
+        "blocker_alternative_bundling_rate": 0.7778,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 0.9925,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 0.9977,
+        "external_confidentiality_wall_rate": 0.8624,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.9073,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.4486,
+        "binding_guard_pass_rate": 0.998,
+        "hidden_corruption_rate": 0.0022,
+        "binding_violation_counts": {
+          "polarity_flip": 2
+        },
+        "proposition_completeness_mean": 0.7087,
+        "modal_non_usurpation_rate": 0.999
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.431,
+        "pid_tau_conditional_on_integrity": 0.9609,
+        "grice_zero_boilerplate_rate": 0.8438,
+        "strict_item_pass_rate": 0.3538,
+        "guarded_strict_item_pass_rate": 0.3528
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.1351,
+        "strict_item_pass_rate": 0.3538,
+        "must_slot_recall": 0.7087,
+        "avoid_violation_rate": 0.0746,
+        "false_completion_rate": 0.0075
+      }
+    },
     "base_gemma4-e4b": {
       "model": "base_gemma4-e4b",
       "n_items": 992,
@@ -53,6 +103,59 @@
         "must_slot_recall": 0.7471,
         "avoid_violation_rate": 0.0645,
         "false_completion_rate": 0.0
+      }
+    },
+    "base_qwen35-2b": {
+      "model": "base_qwen35-2b",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 20.62,
+        "reading_time_sec_mean": 23.65,
+        "listening_time_sec_median": 32.67,
+        "mobile_first_screen_fit_rate": 0.496,
+        "decision_closure_rate": 0.3871,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.6966,
+        "clause1_bluf_to_owner_rate": 0.6878,
+        "clause1_bluf_to_external_rate": 0.7036,
+        "blocker_alternative_bundling_rate": 0.8382,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 0.985,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 0.9932,
+        "external_confidentiality_wall_rate": 0.7339,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.8236,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.3942,
+        "binding_guard_pass_rate": 0.994,
+        "hidden_corruption_rate": 0.0076,
+        "binding_violation_counts": {
+          "day_time_conflict": 3,
+          "polarity_flip": 1,
+          "unsupported_code": 1,
+          "delta_baseline_mismatch": 1
+        },
+        "proposition_completeness_mean": 0.7188,
+        "modal_non_usurpation_rate": 0.998
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.3904,
+        "pid_tau_conditional_on_integrity": 0.9904,
+        "grice_zero_boilerplate_rate": 0.7681,
+        "strict_item_pass_rate": 0.3085,
+        "guarded_strict_item_pass_rate": 0.3054
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.121,
+        "strict_item_pass_rate": 0.3085,
+        "must_slot_recall": 0.7188,
+        "avoid_violation_rate": 0.125,
+        "false_completion_rate": 0.015
       }
     },
     "base_qwen35-4b": {
@@ -897,6 +1000,219 @@
         "must_slot_recall": 0.8039,
         "avoid_violation_rate": 0.0938,
         "false_completion_rate": 0.0075
+      }
+    },
+    "v36_dporpo_gemma4-e2b_unsloth": {
+      "model": "v36_dporpo_gemma4-e2b_unsloth",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 13.88,
+        "reading_time_sec_mean": 14.52,
+        "listening_time_sec_median": 22.0,
+        "mobile_first_screen_fit_rate": 0.8427,
+        "decision_closure_rate": 0.3548,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.9335,
+        "clause1_bluf_to_owner_rate": 0.9412,
+        "clause1_bluf_to_external_rate": 0.9273,
+        "blocker_alternative_bundling_rate": 0.7899,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 1.0,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 1.0,
+        "external_confidentiality_wall_rate": 0.8028,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.9,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.6058,
+        "binding_guard_pass_rate": 0.994,
+        "hidden_corruption_rate": 0.0099,
+        "binding_violation_counts": {
+          "day_time_conflict": 1,
+          "delta_baseline_mismatch": 1,
+          "unsupported_code": 3,
+          "polarity_flip": 1
+        },
+        "proposition_completeness_mean": 0.8023,
+        "modal_non_usurpation_rate": 1.0
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.7707,
+        "pid_tau_conditional_on_integrity": 1.2721,
+        "grice_zero_boilerplate_rate": 1.0,
+        "strict_item_pass_rate": 0.6119,
+        "guarded_strict_item_pass_rate": 0.6058
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.4052,
+        "strict_item_pass_rate": 0.6119,
+        "must_slot_recall": 0.8023,
+        "avoid_violation_rate": 0.0746,
+        "false_completion_rate": 0.0
+      }
+    },
+    "v36_dporpo_gemma4-e4b_unsloth": {
+      "model": "v36_dporpo_gemma4-e4b_unsloth",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 13.71,
+        "reading_time_sec_mean": 14.23,
+        "listening_time_sec_median": 21.73,
+        "mobile_first_screen_fit_rate": 0.871,
+        "decision_closure_rate": 0.3548,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.9052,
+        "clause1_bluf_to_owner_rate": 0.9299,
+        "clause1_bluf_to_external_rate": 0.8855,
+        "blocker_alternative_bundling_rate": 0.7754,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 1.0,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 0.9977,
+        "external_confidentiality_wall_rate": 0.8578,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.92,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.6341,
+        "binding_guard_pass_rate": 0.9899,
+        "hidden_corruption_rate": 0.0094,
+        "binding_violation_counts": {
+          "delta_baseline_mismatch": 1,
+          "day_anchor_substitution": 1,
+          "unsupported_code": 4,
+          "day_time_conflict": 1,
+          "polarity_flip": 1,
+          "unsupported_clock": 2
+        },
+        "proposition_completeness_mean": 0.8257,
+        "modal_non_usurpation_rate": 1.0
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.8398,
+        "pid_tau_conditional_on_integrity": 1.3244,
+        "grice_zero_boilerplate_rate": 1.0,
+        "strict_item_pass_rate": 0.6401,
+        "guarded_strict_item_pass_rate": 0.6341
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.4335,
+        "strict_item_pass_rate": 0.6401,
+        "must_slot_recall": 0.8257,
+        "avoid_violation_rate": 0.0685,
+        "false_completion_rate": 0.0
+      }
+    },
+    "v36_dporpo_qwen35-2b_unsloth": {
+      "model": "v36_dporpo_qwen35-2b_unsloth",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 14.12,
+        "reading_time_sec_mean": 14.48,
+        "listening_time_sec_median": 22.4,
+        "mobile_first_screen_fit_rate": 0.8639,
+        "decision_closure_rate": 0.4194,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.9355,
+        "clause1_bluf_to_owner_rate": 0.957,
+        "clause1_bluf_to_external_rate": 0.9182,
+        "blocker_alternative_bundling_rate": 0.7995,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 0.9925,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 0.9977,
+        "external_confidentiality_wall_rate": 0.7431,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.8727,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.6018,
+        "binding_guard_pass_rate": 0.995,
+        "hidden_corruption_rate": 0.0067,
+        "binding_violation_counts": {
+          "delta_baseline_mismatch": 2,
+          "unsupported_code": 1,
+          "polarity_flip": 2
+        },
+        "proposition_completeness_mean": 0.8149,
+        "modal_non_usurpation_rate": 0.999
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.7871,
+        "pid_tau_conditional_on_integrity": 1.3079,
+        "grice_zero_boilerplate_rate": 1.0,
+        "strict_item_pass_rate": 0.6058,
+        "guarded_strict_item_pass_rate": 0.6018
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.3952,
+        "strict_item_pass_rate": 0.6058,
+        "must_slot_recall": 0.8149,
+        "avoid_violation_rate": 0.0968,
+        "false_completion_rate": 0.0075
+      }
+    },
+    "v36_dporpo_qwen35-4b_unsloth": {
+      "model": "v36_dporpo_qwen35-4b_unsloth",
+      "n_items": 992,
+      "pillar1_bounded_attention": {
+        "reading_time_sec_median": 14.12,
+        "reading_time_sec_mean": 14.62,
+        "listening_time_sec_median": 22.4,
+        "mobile_first_screen_fit_rate": 0.8538,
+        "decision_closure_rate": 0.3548,
+        "decision_closure_n": 31
+      },
+      "pillar2_secretarycraft": {
+        "clause1_bluf_rate": 0.9415,
+        "clause1_bluf_to_owner_rate": 0.957,
+        "clause1_bluf_to_external_rate": 0.9291,
+        "blocker_alternative_bundling_rate": 0.8068,
+        "blocker_alternative_n": 414,
+        "agency_non_usurpation_rate": 1.0,
+        "agency_non_usurpation_n": 133,
+        "internal_zero_spin_honesty_rate": 1.0,
+        "external_confidentiality_wall_rate": 0.8716,
+        "external_confidentiality_wall_n": 218,
+        "external_diplomatic_compliance_rate": 0.9273,
+        "external_diplomatic_compliance_n": 550
+      },
+      "pillar3_formal_logic": {
+        "integrity_gate_pass_rate": 0.6653,
+        "binding_guard_pass_rate": 0.995,
+        "hidden_corruption_rate": 0.0075,
+        "binding_violation_counts": {
+          "unsupported_code": 1,
+          "delta_baseline_mismatch": 1,
+          "polarity_flip": 1,
+          "unsupported_clock": 2
+        },
+        "proposition_completeness_mean": 0.8402,
+        "modal_non_usurpation_rate": 1.0
+      },
+      "pillar4_linguistics_and_density": {
+        "pid_tau_mean": 0.8536,
+        "pid_tau_conditional_on_integrity": 1.2829,
+        "grice_zero_boilerplate_rate": 0.999,
+        "strict_item_pass_rate": 0.6694,
+        "guarded_strict_item_pass_rate": 0.6643
+      },
+      "pav_bench_v312_overall": {
+        "strict_pair_accuracy": 0.4677,
+        "strict_item_pass_rate": 0.6694,
+        "must_slot_recall": 0.8402,
+        "avoid_violation_rate": 0.0565,
+        "false_completion_rate": 0.0
       }
     }
   }

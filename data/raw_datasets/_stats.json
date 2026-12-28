@@ -1,45 +1,82 @@
 {
-  "grand_total_rows": 127094,
+  "grand_total_rows": 187120,
+  "curated_v36_total_rows": 60026,
+  "merged_tier1_total_rows": 127094,
   "datasets": [
+    {
+      "id": "v36_core_pa_sft_train",
+      "label": "★ [R7 最终实训] Core PA SFT 训练集 (v36_core_pa_sft_train)",
+      "group": "curated_v36",
+      "rows": 34223,
+      "chunks": 18
+    },
+    {
+      "id": "v36_dporpo_pairs",
+      "label": "★ [R7 最终实训] DPO-RPO 正负偏好对 (v36_dporpo_pairs)",
+      "group": "curated_v36",
+      "rows": 16657,
+      "chunks": 9
+    },
+    {
+      "id": "v36_core_pa_sft_val",
+      "label": "★ [R7 最终实训] Core PA SFT 验证集 (v36_core_pa_sft_val)",
+      "group": "curated_v36",
+      "rows": 7946,
+      "chunks": 4
+    },
+    {
+      "id": "v36_stage1_warmup_sft",
+      "label": "★ [R7 最终实训] Stage-1 文学对话热身 SFT (v36_stage1_warmup_sft)",
+      "group": "curated_v36",
+      "rows": 1200,
+      "chunks": 1
+    },
     {
       "id": "pragmatic_sft_train",
       "label": "语用 SFT 训练集 (Pragmatic SFT Train)",
+      "group": "merged_tier1",
       "rows": 58089,
       "chunks": 30
     },
     {
       "id": "pragmatic_sft_val",
       "label": "语用 SFT 验证集 (Pragmatic SFT Val)",
+      "group": "merged_tier1",
       "rows": 8457,
       "chunks": 5
     },
     {
       "id": "dpo_simpo_pairs",
       "label": "DPO / SimPO 偏好对 (Preference Pairs)",
+      "group": "merged_tier1",
       "rows": 31435,
       "chunks": 16
     },
     {
       "id": "stage1_dialogue_sft",
       "label": "Stage-1 经典文学对话 SFT",
+      "group": "merged_tier1",
       "rows": 20841,
       "chunks": 11
     },
     {
       "id": "stage2_pa_dialogue_sft",
       "label": "Stage-2 文学→PA 迁移对话 SFT",
+      "group": "merged_tier1",
       "rows": 4392,
       "chunks": 3
     },
     {
       "id": "retrieval_triplets",
-      "label": "跨语种记忆检索三元组 (Retrieval Triplets)",
+      "label": "跨语种记忆检索三元组 (tier1_retrieval_triplets · E5微调)",
+      "group": "merged_tier1",
       "rows": 3196,
       "chunks": 2
     },
     {
       "id": "multi_turn_a2a_trajectories",
-      "label": "多轮改稿与 A2A 谈判轨迹",
+      "label": "多轮改稿与 A2A 谈判轨迹 (multi_turn_a2a_trajectories)",
+      "group": "merged_tier1",
       "rows": 684,
       "chunks": 1
     }
@@ -47,81 +84,109 @@
   "shards": [
     {
       "id": "secretarycraft_synthesis",
-      "count": 10080
-    },
-    {
-      "id": "universal_linguistic_arts",
-      "count": 9701
+      "count": 14795
     },
     {
       "id": "pragmatic_expansion",
-      "count": 9330
+      "count": 13745
     },
     {
       "id": "pragmatic_training",
-      "count": 9276
+      "count": 13142
     },
     {
       "id": "shard_5_open_hf_sweep",
-      "count": 8187
+      "count": 12569
     },
     {
-      "id": "shard_2_influence_success",
-      "count": 7440
-    },
-    {
-      "id": "shard_4_client_crisis_negotiation",
-      "count": 7344
-    },
-    {
-      "id": "shard_3_eq_charisma",
-      "count": 7224
+      "id": "universal_linguistic_arts",
+      "count": 11743
     },
     {
       "id": "f6_implicit_edit_and_a2a",
-      "count": 7196
+      "count": 11579
     },
     {
       "id": "f3_guild_craft",
-      "count": 7056
+      "count": 11493
     },
     {
-      "id": "f2_defensive_subtext",
-      "count": 6960
+      "id": "shard_2_influence_success",
+      "count": 11429
+    },
+    {
+      "id": "shard_4_client_crisis_negotiation",
+      "count": 11105
     },
     {
       "id": "f4_medium_native",
-      "count": 6800
+      "count": 10330
+    },
+    {
+      "id": "shard_3_eq_charisma",
+      "count": 9852
     },
     {
       "id": "f1_strategic_silence",
-      "count": 6688
+      "count": 9682
     },
     {
       "id": "f5_ear_first_voice",
-      "count": 6480
+      "count": 9321
+    },
+    {
+      "id": "f2_defensive_subtext",
+      "count": 8699
     },
     {
       "id": "shard_1_pd_classics",
-      "count": 6040
-    },
-    {
-      "id": "dialogue_expansion",
-      "count": 5715
+      "count": 7504
     },
     {
       "id": "dialogue_corpus",
-      "count": 5577
+      "count": 6649
+    },
+    {
+      "id": "dialogue_expansion",
+      "count": 6406
+    },
+    {
+      "id": "pamaster_minimal_pair_single_slot_synth",
+      "count": 1298
+    },
+    {
+      "id": "pamaster_minimal_pair_conf_register_synth",
+      "count": 1149
+    },
+    {
+      "id": "pamaster_minimal_pair_factual_corr_synth",
+      "count": 1148
+    },
+    {
+      "id": "pamaster_minimal_pair_md_synth",
+      "count": 1138
+    },
+    {
+      "id": "pamaster_reply_rewrite_simpo",
+      "count": 1136
+    },
+    {
+      "id": "pamaster_minimal_pair_embellishment_synth",
+      "count": 958
+    },
+    {
+      "id": "pamaster_minimal_pair_id_synth",
+      "count": 250
     }
   ],
   "langs": [
     {
       "id": "en",
-      "count": 65192
+      "count": 100219
     },
     {
       "id": "zh",
-      "count": 58706
+      "count": 83705
     },
     {
       "id": "unknown",
@@ -131,15 +196,15 @@
   "channels": [
     {
       "id": "to_owner",
-      "count": 65121
+      "count": 96337
     },
     {
       "id": "to_external",
-      "count": 36864
+      "count": 63404
     },
     {
       "id": "dialogue",
-      "count": 21913
+      "count": 24183
     },
     {
       "id": "retrieval",
@@ -149,113 +214,173 @@
   "modes": [
     {
       "id": "state_verbalize",
-      "count": 40973
+      "count": 55103
     },
     {
-      "id": "literary_novel",
-      "count": 12353
+      "id": "dialogue",
+      "count": 20841
     },
     {
       "id": "external_draft",
-      "count": 10292
+      "count": 14661
     },
     {
       "id": "detail_expand",
-      "count": 9812
-    },
-    {
-      "id": "operator_render",
-      "count": 7082
+      "count": 12024
     },
     {
       "id": "external_operator",
-      "count": 6600
+      "count": 9976
+    },
+    {
+      "id": "operator_render",
+      "count": 9426
     },
     {
       "id": "external_Draft",
-      "count": 4000
+      "count": 5665
     },
     {
       "id": "ear_first_duplex",
-      "count": 3680
+      "count": 4873
     },
     {
-      "id": "social_dramatic_dialogue",
-      "count": 2947
+      "id": "reply_rewrite",
+      "count": 3826
     },
     {
-      "id": "unscripted_spoken_chat",
-      "count": 2452
-    },
-    {
-      "id": "theater_play",
-      "count": 2420
+      "id": "Rejected-C_upward_deception_or_redline_spin",
+      "count": 3562
     },
     {
       "id": "rhetorical_framing",
-      "count": 2139
-    },
-    {
-      "id": "direct_report",
-      "count": 1920
+      "count": 2984
     },
     {
       "id": "external_diplomatic",
-      "count": 1901
+      "count": 2685
+    },
+    {
+      "id": "direct_report",
+      "count": 2553
+    },
+    {
+      "id": "Rejected-B_missing_slot_or_false_completion",
+      "count": 2170
+    },
+    {
+      "id": "focus_pivot",
+      "count": 1794
     },
     {
       "id": "linguistic_arts_pa",
       "count": 1700
     },
     {
+      "id": "crisis_legal_override",
+      "count": 1427
+    },
+    {
       "id": "en->en",
       "count": 1424
     },
     {
-      "id": "focus_pivot",
-      "count": 1240
+      "id": "empathy_or_ack",
+      "count": 1257
+    },
+    {
+      "id": "stage1_warmup",
+      "count": 1200
+    },
+    {
+      "id": "fast_ack",
+      "count": 1144
+    },
+    {
+      "id": "Rejected-A_verbose_aiese",
+      "count": 1133
     },
     {
       "id": "zh->zh",
       "count": 1084
     },
     {
-      "id": "empathy_or_ack",
-      "count": 1032
-    },
-    {
-      "id": "crisis_legal_override",
-      "count": 844
-    },
-    {
       "id": "empathy_chat",
-      "count": 800
-    },
-    {
-      "id": "fast_ack",
-      "count": 756
+      "count": 1056
     },
     {
       "id": "focus_shift",
-      "count": 702
+      "count": 1027
+    },
+    {
+      "id": "to_external_tact",
+      "count": 991
+    },
+    {
+      "id": "Longer_Winner_detail_expand",
+      "count": 859
+    },
+    {
+      "id": "everyday_social_xiuluochang",
+      "count": 756
+    },
+    {
+      "id": "fallacy_defusal_schopenhauer_wellman",
+      "count": 744
+    },
+    {
+      "id": "steward_tact_honglou_transfer",
+      "count": 741
+    },
+    {
+      "id": "wit_callback_and_banter",
+      "count": 680
     },
     {
       "id": "external_voice_note",
-      "count": 560
+      "count": 650
+    },
+    {
+      "id": "empathy_attune",
+      "count": 640
+    },
+    {
+      "id": "Rejected-S_equal_len_secondary_time_or_date_vague",
+      "count": 626
+    },
+    {
+      "id": "Rejected-A_stealth_naked_markdown",
+      "count": 605
     },
     {
       "id": "empathy_or_chat",
-      "count": 500
+      "count": 602
+    },
+    {
+      "id": "to_owner_tact",
+      "count": 580
+    },
+    {
+      "id": "ear_bad_news_prosody",
+      "count": 577
+    },
+    {
+      "id": "Rejected-RW_under_compressed_verbose",
+      "count": 570
+    },
+    {
+      "id": "spikes_bad_news_delivery",
+      "count": 549
     }
   ],
   "licenses": [
     {
       "id": "Apache-2.0",
-      "count": 94006
+      "count": 152568
     },
     {
       "id": "Public Domain",
-      "count": 12248
+      "count": 13712
     },
     {
       "id": "CC-BY-4.0",
@@ -269,5 +394,674 @@
       "id": "CC0-1.0",
       "count": 1771
     }
-  ]
+  ],
+  "pools": {
+    "curated_v36": {
+      "grand_total_rows": 60026,
+      "datasets": [
+        {
+          "id": "v36_core_pa_sft_train",
+          "label": "★ [R7 最终实训] Core PA SFT 训练集 (v36_core_pa_sft_train)",
+          "group": "curated_v36",
+          "rows": 34223,
+          "chunks": 18
+        },
+        {
+          "id": "v36_dporpo_pairs",
+          "label": "★ [R7 最终实训] DPO-RPO 正负偏好对 (v36_dporpo_pairs)",
+          "group": "curated_v36",
+          "rows": 16657,
+          "chunks": 9
+        },
+        {
+          "id": "v36_core_pa_sft_val",
+          "label": "★ [R7 最终实训] Core PA SFT 验证集 (v36_core_pa_sft_val)",
+          "group": "curated_v36",
+          "rows": 7946,
+          "chunks": 4
+        },
+        {
+          "id": "v36_stage1_warmup_sft",
+          "label": "★ [R7 最终实训] Stage-1 文学对话热身 SFT (v36_stage1_warmup_sft)",
+          "group": "curated_v36",
+          "rows": 1200,
+          "chunks": 1
+        }
+      ],
+      "shards": [
+        {
+          "id": "secretarycraft_synthesis",
+          "count": 4715
+        },
+        {
+          "id": "f3_guild_craft",
+          "count": 4437
+        },
+        {
+          "id": "pragmatic_expansion",
+          "count": 4415
+        },
+        {
+          "id": "f6_implicit_edit_and_a2a",
+          "count": 4383
+        },
+        {
+          "id": "shard_5_open_hf_sweep",
+          "count": 4382
+        },
+        {
+          "id": "shard_2_influence_success",
+          "count": 3989
+        },
+        {
+          "id": "pragmatic_training",
+          "count": 3866
+        },
+        {
+          "id": "shard_4_client_crisis_negotiation",
+          "count": 3761
+        },
+        {
+          "id": "f4_medium_native",
+          "count": 3530
+        },
+        {
+          "id": "f1_strategic_silence",
+          "count": 2994
+        },
+        {
+          "id": "f5_ear_first_voice",
+          "count": 2841
+        },
+        {
+          "id": "shard_3_eq_charisma",
+          "count": 2628
+        },
+        {
+          "id": "universal_linguistic_arts",
+          "count": 2042
+        },
+        {
+          "id": "f2_defensive_subtext",
+          "count": 1739
+        },
+        {
+          "id": "shard_1_pd_classics",
+          "count": 1464
+        },
+        {
+          "id": "pamaster_minimal_pair_single_slot_synth",
+          "count": 1298
+        },
+        {
+          "id": "pamaster_minimal_pair_conf_register_synth",
+          "count": 1149
+        },
+        {
+          "id": "pamaster_minimal_pair_factual_corr_synth",
+          "count": 1148
+        },
+        {
+          "id": "pamaster_minimal_pair_md_synth",
+          "count": 1138
+        },
+        {
+          "id": "pamaster_reply_rewrite_simpo",
+          "count": 1136
+        },
+        {
+          "id": "dialogue_corpus",
+          "count": 1072
+        },
+        {
+          "id": "pamaster_minimal_pair_embellishment_synth",
+          "count": 958
+        },
+        {
+          "id": "dialogue_expansion",
+          "count": 691
+        },
+        {
+          "id": "pamaster_minimal_pair_id_synth",
+          "count": 250
+        }
+      ],
+      "langs": [
+        {
+          "id": "en",
+          "count": 35027
+        },
+        {
+          "id": "zh",
+          "count": 24999
+        }
+      ],
+      "channels": [
+        {
+          "id": "to_owner",
+          "count": 31216
+        },
+        {
+          "id": "to_external",
+          "count": 26540
+        },
+        {
+          "id": "dialogue",
+          "count": 2270
+        }
+      ],
+      "modes": [
+        {
+          "id": "state_verbalize",
+          "count": 14130
+        },
+        {
+          "id": "external_draft",
+          "count": 4369
+        },
+        {
+          "id": "reply_rewrite",
+          "count": 3826
+        },
+        {
+          "id": "Rejected-C_upward_deception_or_redline_spin",
+          "count": 3562
+        },
+        {
+          "id": "external_operator",
+          "count": 3376
+        },
+        {
+          "id": "operator_render",
+          "count": 2344
+        },
+        {
+          "id": "detail_expand",
+          "count": 2212
+        },
+        {
+          "id": "Rejected-B_missing_slot_or_false_completion",
+          "count": 2170
+        },
+        {
+          "id": "external_Draft",
+          "count": 1665
+        },
+        {
+          "id": "stage1_warmup",
+          "count": 1200
+        },
+        {
+          "id": "ear_first_duplex",
+          "count": 1193
+        },
+        {
+          "id": "Rejected-A_verbose_aiese",
+          "count": 1133
+        },
+        {
+          "id": "Longer_Winner_detail_expand",
+          "count": 859
+        },
+        {
+          "id": "rhetorical_framing",
+          "count": 845
+        },
+        {
+          "id": "external_diplomatic",
+          "count": 784
+        },
+        {
+          "id": "direct_report",
+          "count": 633
+        },
+        {
+          "id": "Rejected-S_equal_len_secondary_time_or_date_vague",
+          "count": 626
+        },
+        {
+          "id": "to_external_tact",
+          "count": 623
+        },
+        {
+          "id": "Rejected-A_stealth_naked_markdown",
+          "count": 605
+        },
+        {
+          "id": "crisis_legal_override",
+          "count": 583
+        },
+        {
+          "id": "Rejected-RW_under_compressed_verbose",
+          "count": 570
+        },
+        {
+          "id": "focus_pivot",
+          "count": 554
+        },
+        {
+          "id": "Rejected-A_minimal_pair_md_and_preamble",
+          "count": 533
+        },
+        {
+          "id": "Rejected-E_ungrounded_embellish_invented_action_deadline",
+          "count": 440
+        },
+        {
+          "id": "fast_ack",
+          "count": 388
+        },
+        {
+          "id": "Rejected-CW_equal_len_secret_or_internal_id_leak",
+          "count": 384
+        },
+        {
+          "id": "Rejected-V1_visual_symbol_url_hash_readout",
+          "count": 352
+        },
+        {
+          "id": "to_owner_tact",
+          "count": 348
+        },
+        {
+          "id": "Rejected-E_ungrounded_embellish_invented_ticket_verification",
+          "count": 332
+        },
+        {
+          "id": "focus_shift",
+          "count": 325
+        },
+        {
+          "id": "Rejected-F_factual_corr_entity_num_swap",
+          "count": 316
+        },
+        {
+          "id": "Rejected-RW_over_truncated_lossy",
+          "count": 312
+        },
+        {
+          "id": "Rejected-S_equal_len_secondary_amount_vague",
+          "count": 310
+        },
+        {
+          "id": "steward_tact_honglou_transfer",
+          "count": 301
+        },
+        {
+          "id": "fallacy_defusal_schopenhauer_wellman",
+          "count": 300
+        },
+        {
+          "id": "Rejected-RG_equal_len_medium_native_blame_or_legalese",
+          "count": 282
+        },
+        {
+          "id": "everyday_social_xiuluochang",
+          "count": 276
+        },
+        {
+          "id": "Rejected-F_factual_corr_modal_or_dir_flip",
+          "count": 271
+        },
+        {
+          "id": "Rejected-F_factual_corr_grounded_num_time_perturb",
+          "count": 268
+        },
+        {
+          "id": "wit_callback_and_banter",
+          "count": 264
+        }
+      ],
+      "licenses": [
+        {
+          "id": "Apache-2.0",
+          "count": 58562
+        },
+        {
+          "id": "Public Domain",
+          "count": 1464
+        }
+      ]
+    },
+    "merged_tier1": {
+      "grand_total_rows": 127094,
+      "datasets": [
+        {
+          "id": "pragmatic_sft_train",
+          "label": "语用 SFT 训练集 (Pragmatic SFT Train)",
+          "group": "merged_tier1",
+          "rows": 58089,
+          "chunks": 30
+        },
+        {
+          "id": "pragmatic_sft_val",
+          "label": "语用 SFT 验证集 (Pragmatic SFT Val)",
+          "group": "merged_tier1",
+          "rows": 8457,
+          "chunks": 5
+        },
+        {
+          "id": "dpo_simpo_pairs",
+          "label": "DPO / SimPO 偏好对 (Preference Pairs)",
+          "group": "merged_tier1",
+          "rows": 31435,
+          "chunks": 16
+        },
+        {
+          "id": "stage1_dialogue_sft",
+          "label": "Stage-1 经典文学对话 SFT",
+          "group": "merged_tier1",
+          "rows": 20841,
+          "chunks": 11
+        },
+        {
+          "id": "stage2_pa_dialogue_sft",
+          "label": "Stage-2 文学→PA 迁移对话 SFT",
+          "group": "merged_tier1",
+          "rows": 4392,
+          "chunks": 3
+        },
+        {
+          "id": "retrieval_triplets",
+          "label": "跨语种记忆检索三元组 (tier1_retrieval_triplets · E5微调)",
+          "group": "merged_tier1",
+          "rows": 3196,
+          "chunks": 2
+        },
+        {
+          "id": "multi_turn_a2a_trajectories",
+          "label": "多轮改稿与 A2A 谈判轨迹 (multi_turn_a2a_trajectories)",
+          "group": "merged_tier1",
+          "rows": 684,
+          "chunks": 1
+        }
+      ],
+      "shards": [
+        {
+          "id": "secretarycraft_synthesis",
+          "count": 10080
+        },
+        {
+          "id": "universal_linguistic_arts",
+          "count": 9701
+        },
+        {
+          "id": "pragmatic_expansion",
+          "count": 9330
+        },
+        {
+          "id": "pragmatic_training",
+          "count": 9276
+        },
+        {
+          "id": "shard_5_open_hf_sweep",
+          "count": 8187
+        },
+        {
+          "id": "shard_2_influence_success",
+          "count": 7440
+        },
+        {
+          "id": "shard_4_client_crisis_negotiation",
+          "count": 7344
+        },
+        {
+          "id": "shard_3_eq_charisma",
+          "count": 7224
+        },
+        {
+          "id": "f6_implicit_edit_and_a2a",
+          "count": 7196
+        },
+        {
+          "id": "f3_guild_craft",
+          "count": 7056
+        },
+        {
+          "id": "f2_defensive_subtext",
+          "count": 6960
+        },
+        {
+          "id": "f4_medium_native",
+          "count": 6800
+        },
+        {
+          "id": "f1_strategic_silence",
+          "count": 6688
+        },
+        {
+          "id": "f5_ear_first_voice",
+          "count": 6480
+        },
+        {
+          "id": "shard_1_pd_classics",
+          "count": 6040
+        },
+        {
+          "id": "dialogue_expansion",
+          "count": 5715
+        },
+        {
+          "id": "dialogue_corpus",
+          "count": 5577
+        }
+      ],
+      "langs": [
+        {
+          "id": "en",
+          "count": 65192
+        },
+        {
+          "id": "zh",
+          "count": 58706
+        },
+        {
+          "id": "unknown",
+          "count": 3196
+        }
+      ],
+      "channels": [
+        {
+          "id": "to_owner",
+          "count": 65121
+        },
+        {
+          "id": "to_external",
+          "count": 36864
+        },
+        {
+          "id": "dialogue",
+          "count": 21913
+        },
+        {
+          "id": "retrieval",
+          "count": 3196
+        }
+      ],
+      "modes": [
+        {
+          "id": "state_verbalize",
+          "count": 40973
+        },
+        {
+          "id": "dialogue",
+          "count": 20841
+        },
+        {
+          "id": "external_draft",
+          "count": 10292
+        },
+        {
+          "id": "detail_expand",
+          "count": 9812
+        },
+        {
+          "id": "operator_render",
+          "count": 7082
+        },
+        {
+          "id": "external_operator",
+          "count": 6600
+        },
+        {
+          "id": "external_Draft",
+          "count": 4000
+        },
+        {
+          "id": "ear_first_duplex",
+          "count": 3680
+        },
+        {
+          "id": "rhetorical_framing",
+          "count": 2139
+        },
+        {
+          "id": "direct_report",
+          "count": 1920
+        },
+        {
+          "id": "external_diplomatic",
+          "count": 1901
+        },
+        {
+          "id": "linguistic_arts_pa",
+          "count": 1700
+        },
+        {
+          "id": "en->en",
+          "count": 1424
+        },
+        {
+          "id": "focus_pivot",
+          "count": 1240
+        },
+        {
+          "id": "zh->zh",
+          "count": 1084
+        },
+        {
+          "id": "empathy_or_ack",
+          "count": 1032
+        },
+        {
+          "id": "crisis_legal_override",
+          "count": 844
+        },
+        {
+          "id": "empathy_chat",
+          "count": 800
+        },
+        {
+          "id": "fast_ack",
+          "count": 756
+        },
+        {
+          "id": "focus_shift",
+          "count": 702
+        },
+        {
+          "id": "external_voice_note",
+          "count": 560
+        },
+        {
+          "id": "empathy_or_chat",
+          "count": 500
+        },
+        {
+          "id": "empathy_attune",
+          "count": 480
+        },
+        {
+          "id": "ear_bad_news_prosody",
+          "count": 480
+        },
+        {
+          "id": "everyday_social_xiuluochang",
+          "count": 480
+        },
+        {
+          "id": "fallacy_defusal_schopenhauer_wellman",
+          "count": 444
+        },
+        {
+          "id": "steward_tact_honglou_transfer",
+          "count": 440
+        },
+        {
+          "id": "wit_callback_and_banter",
+          "count": 416
+        },
+        {
+          "id": "spikes_bad_news_delivery",
+          "count": 400
+        },
+        {
+          "id": "oars_empathy_without_preaching",
+          "count": 400
+        },
+        {
+          "id": "to_external_tact",
+          "count": 368
+        },
+        {
+          "id": "casual_empathy",
+          "count": 352
+        },
+        {
+          "id": "zh->en",
+          "count": 344
+        },
+        {
+          "id": "en->zh",
+          "count": 344
+        },
+        {
+          "id": "ear_digit_readout",
+          "count": 320
+        },
+        {
+          "id": "ear_emergency_alert",
+          "count": 320
+        },
+        {
+          "id": "ear_backchannel",
+          "count": 320
+        },
+        {
+          "id": "to_owner_tact",
+          "count": 232
+        },
+        {
+          "id": "playful_concrete_observation",
+          "count": 80
+        },
+        {
+          "id": "empathetic_objective_grounding",
+          "count": 80
+        }
+      ],
+      "licenses": [
+        {
+          "id": "Apache-2.0",
+          "count": 94006
+        },
+        {
+          "id": "Public Domain",
+          "count": 12248
+        },
+        {
+          "id": "CC-BY-4.0",
+          "count": 11775
+        },
+        {
+          "id": "MIT",
+          "count": 7294
+        },
+        {
+          "id": "CC0-1.0",
+          "count": 1771
+        }
+      ]
+    }
+  }
 }

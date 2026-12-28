@@ -20,9 +20,9 @@
 
       <nav class="primary-nav" aria-label="主导航">
         <button class="tab-btn active" data-tab="arch"><span class="tab-idx">01</span> 系统架构</button>
-        <button class="tab-btn" data-tab="data"><span class="tab-idx">02</span> 原始数据 <span class="tab-count" id="nav-cnt-data">12.8万</span></button>
+        <button class="tab-btn" data-tab="data"><span class="tab-idx">02</span> 原始数据 <span class="tab-count" id="nav-cnt-data">18.9万</span></button>
         <button class="tab-btn" data-tab="eval"><span class="tab-idx">03</span> 测评与指标</button>
-        <button class="tab-btn" data-tab="outputs"><span class="tab-idx">04</span> 最终输出校对 <span class="tab-count" id="nav-cnt-out">6.7万+</span></button>
+        <button class="tab-btn" data-tab="outputs"><span class="tab-idx">04</span> 最终输出校对 <span class="tab-count" id="nav-cnt-out">9.0万</span></button>
       </nav>
 
       <div class="topbar-actions">
@@ -51,19 +51,19 @@
       <!-- 4 Quiet Key Figures (Clickable Quick Jump) -->
       <div class="stat-strip">
         <button class="stat-card" data-jump="data">
-          <span class="stat-k">全量原始数据（已全部上线校对）</span>
-          <span class="stat-v" id="kpi-raw-total">128,726 条</span>
-          <span class="stat-s">127,094 训练语料 + 1,232 PAV 原题 + 400 外部基准 →</span>
+          <span class="stat-k">实训与全量原始数据（已全部上线校对）</span>
+          <span class="stat-v" id="kpi-raw-total">188,752 条</span>
+          <span class="stat-s">60,026 R7最终实训 + 127,094 Tier-1原始池 + 1,632 评测原题 →</span>
         </button>
         <button class="stat-card" data-jump="outputs">
           <span class="stat-k">全量最终模型输出（已全部上线校对）</span>
-          <span class="stat-v" id="kpi-out-total">67,200 + 28 模型</span>
-          <span class="stat-s">7 大公开基准改写全集 + PAV-Bench 28 模型逐题对比 →</span>
+          <span class="stat-v" id="kpi-out-total">89,600 + 32 模型</span>
+          <span class="stat-s">7 大公开基准改写全集 (224语料) + PAV-Bench 32 模型对比 →</span>
         </button>
         <button class="stat-card" data-jump="eval">
           <span class="stat-k">四柱评测与双盲校准</span>
           <span class="stat-v">κ = 0.8868</span>
-          <span class="stat-s">95.83% 盲评一致率 · 1,824 票 AB/BA · 18/18 防刷分 →</span>
+          <span class="stat-s">95.83% 盲评一致率 · 2,520 票 AB/BA · 18/18 防刷分 →</span>
         </button>
         <div class="stat-card static">
           <span class="stat-k">端侧 Q4_K_M 与控制面实测</span>
@@ -209,23 +209,22 @@
     <!-- ================================================================== -->
     <section id="view-data" class="section">
       <div class="page-intro">
-        <div class="eyebrow">02 · COMPLETE ORIGINAL DATASETS FOR AUDIT</div>
-        <h1>全量原始数据校对库（零抽样、逐条可查）</h1>
+        <div class="eyebrow">02 · FINAL TRAINING &amp; COMPLETE ORIGINAL DATASETS FOR AUDIT</div>
+        <h1>实训与全量原始数据校对库（零抽样、逐条可查）</h1>
         <p class="lead">
-          完整收录项目全部三类原始数据：<strong>127,094 条 Tier-1 商用干净训练总库</strong>（7 大子集 / 17 个分片目录）、
-          <strong>1,232 道 PAV-Bench v3 原题与标准答案</strong>（616 组最小变化反转对）、以及 <strong>400 轮 7 大外部公开基准原题与 7 源原回复</strong>。每一条均可按条件筛选、全文检索、跳页直达并查看完整原始 JSON。
+          置顶高亮开放训练最终 Round-7 模型的 <strong>60,026 条 <code>v3.6_dporpo_master</code> 最终实训数据集</strong>（<code>34,223</code> 条 Core PA SFT + <code>16,657</code> 对 DPO-RPO 正负偏好 + <code>7,946</code> 条验证集 + <code>1,200</code> 条 Stage-1 热身），以及全部 <strong>127,094 条上游 Tier-1 纯商用干净原始总池</strong>（7 大子集 / 17 分片，含微调跨语种 E5 检索器的 <code>3,196</code> 条三元组）、<strong>1,232 道 PAV-Bench v3 原题</strong>（<code>Dev-240</code> / <code>Held-out Test-992</code>）与 <strong>400 轮 7 大外部公开基准</strong>。
         </p>
       </div>
 
       <!-- 3 Clean Source Tabs -->
       <div class="source-switcher" id="raw-source-tabs">
         <button class="source-tab active" data-raw-src="training">
-          <span class="source-tab-title">训练原始数据总库 (Tier-1)</span>
-          <span class="source-tab-meta" id="raw-cnt-train">127,094 条 · 7 大数据集</span>
+          <span class="source-tab-title">★ R7 最终实训 (6.0万) &amp; Tier-1 原始池 (12.7万)</span>
+          <span class="source-tab-meta" id="raw-cnt-train">187,120 条 · 4 大 R7 实训卷 + 7 大原始子集</span>
         </button>
         <button class="source-tab" data-raw-src="pav">
           <span class="source-tab-title">PAV-Bench v3 评测原题与 Gold</span>
-          <span class="source-tab-meta" id="raw-cnt-pav">1,232 题 · 616 组反转对</span>
+          <span class="source-tab-meta" id="raw-cnt-pav">1,232 题 (Dev-240 + Test-992) · 616 组反转对</span>
         </button>
         <button class="source-tab" data-raw-src="ext">
           <span class="source-tab-title">7 大外部公开 PA 基准原题</span>
@@ -235,20 +234,47 @@
 
       <!-- Collapsible Dataset Summary Ledger (Zero Visual Clutter by Default) -->
       <details class="quiet-details" style="margin-bottom:16px">
-        <summary>展开查看数据组成总账（7 大训练子集分布、17 分片目录、v3.4/v3.5/v3.6 配方与零泄漏校验）</summary>
+        <summary>展开查看数据组成总账（4 大 R7 最终实训分卷、7 大 Tier-1 原始子集、17 分片目录与零泄漏校验）</summary>
         <div id="raw-ledger-content" style="margin-top:12px"></div>
       </details>
 
-      <!-- SUB-VIEW 2A: Training Raw Corpus (127,094 rows) -->
+      <!-- SUB-VIEW 2A: Final Curated v3.6 (60,026) + Tier-1 Raw Corpus (127,094) = 187,120 rows -->
       <div id="raw-pane-training" class="raw-pane active">
+        <!-- Highlighted Top Strip: Exact Final Round-7 Training Datasets Put FIRST! -->
+        <div class="card" style="margin-bottom:14px;padding:14px 16px;border-color:var(--accent)">
+          <div class="bar-between" style="margin-bottom:8px;flex-wrap:wrap;gap:8px">
+            <strong>★ Round-7 最终实训数据集 (<code>v3.6_dporpo_master</code> · 共 60,026 条 · 置顶直查)</strong>
+            <span class="meta-pill">0 基准泄漏 · 100% 闭世界真值锚定 · 一键切换分卷</span>
+          </div>
+          <div class="chip-row" style="margin-bottom:8px">
+            <button class="chip active" data-rt-quick="pool:curated_v36">★ 全部 R7 最终实训集 (60,026)</button>
+            <button class="chip" data-rt-quick="ds:v36_core_pa_sft_train"><code>v36_core_pa_sft_train</code> (34,223 条 Core SFT)</button>
+            <button class="chip" data-rt-quick="ds:v36_dporpo_pairs"><code>v36_dporpo_pairs</code> (16,657 对 DPO-RPO 正负偏好)</button>
+            <button class="chip" data-rt-quick="ds:v36_core_pa_sft_val"><code>v36_core_pa_sft_val</code> (7,946 条验证集)</button>
+            <button class="chip" data-rt-quick="ds:v36_stage1_warmup_sft"><code>v36_stage1_warmup_sft</code> (1,200 条热身 SFT)</button>
+          </div>
+          <div class="chip-row">
+            <span class="muted small" style="align-self:center;margin-right:4px">上游 Tier-1 全量原始池 (<code>merged_tier1</code> · 127,094 条):</span>
+            <button class="chip" data-rt-quick="pool:merged_tier1">📚 全部 7 大 Tier-1 原始池 (127,094)</button>
+            <button class="chip" data-rt-quick="ds:retrieval_triplets"><code>tier1_retrieval_triplets</code> (3,196 条 E5 检索微调)</button>
+            <button class="chip" data-rt-quick="ds:multi_turn_a2a_trajectories"><code>multi_turn_a2a_trajectories</code> (684 条改稿/A2A)</button>
+            <button class="chip" data-rt-quick="pool:all">合并全库 (187,120)</button>
+          </div>
+        </div>
+
         <div class="toolbar-card">
           <div class="filter-row">
+            <select id="rt-pool" aria-label="数据层级池">
+              <option value="curated_v36">★ 仅看 R7 最终实训集 (60,026 条)</option>
+              <option value="merged_tier1">📚 仅看 Tier-1 原始池 (127,094 条)</option>
+              <option value="all">全量合并 (187,120 条)</option>
+            </select>
             <select id="rt-dataset" aria-label="训练子集"></select>
             <select id="rt-shard" aria-label="来源分片目录"></select>
             <select id="rt-lang" aria-label="语种"></select>
             <select id="rt-channel" aria-label="通道"></select>
             <select id="rt-license" aria-label="开源协议"></select>
-            <input type="search" id="rt-search" placeholder="检索 ID / 关键词 / 来源数据集…" />
+            <input type="search" id="rt-search" placeholder="检索 ID / 关键词 / 负样本类型 / 来源…" />
           </div>
           <div class="pager-line">
             <div class="muted small" id="rt-summary">正在加载训练数据索引…</div>
@@ -262,7 +288,7 @@
         </div>
         <div id="rt-list" class="audit-stack"></div>
         <div class="pager-line bottom">
-          <span class="muted small">所有 127,094 条均保持原始结构化字段完整无截断；点击任意卡片底部可展开完整原始 JSON。</span>
+          <span class="muted small">所有 187,120 条（60,026 R7 实训 + 127,094 Tier-1 原始）均保持原始字段无截断；点击卡片底部可展开完整原始 JSON。</span>
           <div class="pager-ctrl">
             <button class="btn btn-sm btn-outline" id="rt-prev-b">上一页</button>
             <span class="page-num" id="rt-page-txt-b">1 / 1</span>
@@ -360,8 +386,8 @@
         <div class="eyebrow">04 · FINAL MODEL OUTPUTS PROOFREADING WORKBENCH</div>
         <h1>全量最终输出校对台（原输出 vs 各代模型并排逐条核对）</h1>
         <p class="lead">
-          完整开放全部 <strong>67,200 条外部 PA 改写输出</strong>（400 轮 × 7 源 × 12 模型 × Dual-KB/Bare 消融）与
-          <strong>1,232 道 PAV-Bench v3 反转对输出</strong>（Gold + 9 款前沿云端大模型 + 19 款基座与历代 PAmaster）。界面极简去噪，聚焦正文逐字校对。
+          完整开放全部 <strong>89,600 条外部 PA 改写输出</strong>（400 轮 × 7 源 × 16 模型 × Dual-KB/Bare 消融 = 224 组语料）与
+          <strong>1,232 道 PAV-Bench v3 反转对输出</strong>（Gold + 9 款前沿云端大模型 + 23 款基座与 R1→R7 历代 PAmaster = 32 款模型）。界面极简去噪，聚焦正文逐字校对。
         </p>
       </div>
 
@@ -369,15 +395,15 @@
       <div class="source-switcher" id="out-mode-tabs">
         <button class="source-tab active" data-out-mode="ext">
           <span class="source-tab-title">外部公开 PA 改写最终输出</span>
-          <span class="source-tab-meta" id="out-cnt-ext">67,200 条 · 7 源原输出 vs 12 模型改写</span>
+          <span class="source-tab-meta" id="out-cnt-ext">89,600 条 · 7 源原输出 vs 16 模型改写</span>
         </button>
         <button class="source-tab" data-out-mode="pav">
           <span class="source-tab-title">PAV-Bench v3 反转对最终输出</span>
-          <span class="source-tab-meta" id="out-cnt-pav">616 反转对 (1,232 题) · Gold + 28 款模型</span>
+          <span class="source-tab-meta" id="out-cnt-pav">616 反转对 (1,232 题) · Gold + 32 款模型</span>
         </button>
       </div>
 
-      <!-- OUTPUT PANE A: External PA Rewrites (67,200 outputs) -->
+      <!-- OUTPUT PANE A: External PA Rewrites (89,600 outputs) -->
       <div id="out-pane-ext" class="raw-pane active">
         <div class="toolbar-card">
           <div class="filter-row">
@@ -414,6 +440,7 @@
               <div class="field">
                 <span>快捷模型组</span>
                 <div class="btn-row">
+                  <button class="btn btn-xs btn-outline" data-a1-group="r7_champions">★ R7 冠军四剑客</button>
                   <button class="btn btn-xs btn-outline" data-a1-group="champions">R6 冠军三剑客</button>
                   <button class="btn btn-xs btn-outline" data-a1-group="4b_evolution">4B 演进链</button>
                   <button class="btn btn-xs btn-outline" data-a1-group="2b_cure">2B 除幻对比</button>
@@ -456,7 +483,7 @@
         </div>
       </div>
 
-      <!-- OUTPUT PANE B: PAV-Bench v3 Dyads Outputs (1,232 items x 28 models) -->
+      <!-- OUTPUT PANE B: PAV-Bench v3 Dyads Outputs (1,232 items x 32 models) -->
       <div id="out-pane-pav" class="raw-pane">
         <div class="toolbar-card">
           <div class="filter-row">
@@ -464,7 +491,7 @@
             <select id="a2-track" aria-label="14 赛道"></select>
             <select id="a2-axis" aria-label="反转轴"></select>
             <input type="search" id="a2-search" placeholder="检索 Pair ID / 事实 / 指令…" />
-            <button class="btn btn-outline btn-sm" id="a2-toggle-more">筛选与 28 模型选择 ▾</button>
+            <button class="btn btn-outline btn-sm" id="a2-toggle-more">筛选与 32 模型选择 ▾</button>
           </div>
 
           <div id="a2-more-drawer" class="drawer-inner hidden">
@@ -496,7 +523,8 @@
               </div>
             </div>
             <div class="btn-row" style="margin-bottom:10px">
-              <button class="btn btn-xs btn-outline" data-a2-group="default_mix">旗舰 vs 小模型对照 (6)</button>
+              <button class="btn btn-xs btn-outline" data-a2-group="r7_vs_frontier">★ R7 冠军 vs 旗舰 (6)</button>
+              <button class="btn btn-xs btn-outline" data-a2-group="default_mix">R6/R7 vs 小模型对照</button>
               <button class="btn btn-xs btn-outline" data-a2-group="frontier_all">9 款云端旗舰</button>
               <button class="btn btn-xs btn-outline" data-a2-group="goodhart_4b">4B 反刷分演进链</button>
               <button class="btn btn-xs btn-outline" data-a2-group="edge_2b">2B 端侧进化链</button>
